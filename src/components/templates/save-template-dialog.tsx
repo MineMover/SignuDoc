@@ -26,7 +26,7 @@ type SaveTemplateDialogProps = {
   }[];
 };
 
-const genericError = "Something went wrong. Please try again.";
+const genericError = "Bir şeyler ters gitti. Lütfen tekrar deneyin.";
 
 /**
  * Asks what to call the template and each place in its signing order, then
@@ -102,13 +102,11 @@ export function SaveTemplateDialog({
       <DialogContent className="max-w-lg sm:p-8" showCloseButton={false}>
         <form className="space-y-5" onSubmit={handleSubmit}>
           <DialogHeader className="space-y-3">
-            <DialogTitle>Save as a template</DialogTitle>
+            <DialogTitle>Şablon olarak kaydet</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
                 <p>
-                  A template keeps this document, where its fields are and the
-                  order people sign in. It does not keep anyone&apos;s name or
-                  email address, or anything that was filled in.
+                  Bir şablon bu belgeyi, alanların konumlarını ve kişilerin imzalama sırasını saklar. Hiç kimsenin adını, e-posta adresini veya doldurulmuş olan herhangi bir bilgiyi saklamaz.
                 </p>
               </div>
             </DialogDescription>
@@ -116,7 +114,7 @@ export function SaveTemplateDialog({
 
           <label className="grid gap-1.5" htmlFor={`${formId}-name`}>
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Template name
+              Şablon adı
             </span>
             <input
               autoFocus
@@ -135,11 +133,10 @@ export function SaveTemplateDialog({
 
           <fieldset className="grid gap-3">
             <legend className="text-[0.9375rem] font-extrabold text-(--fg)">
-              Who signs
+              Kimler imzalıyor
             </legend>
             <p className="text-[0.8125rem] leading-5 text-(--secondary)">
-              Name each place in the signing order, such as Client or Landlord.
-              You say who that is each time you use the template.
+              İmzalama sırasındaki her konuma Müşteri veya Ev Sahibi gibi isimler verin. Şablonu her kullandığınızda bu kişinin kim olduğunu belirlersiniz.
             </p>
             {signers.map((signer, index) => (
               <label
@@ -148,7 +145,7 @@ export function SaveTemplateDialog({
                 key={signer.id}
               >
                 <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                  Signer {index + 1}, here {signer.name}
+                  İmzalayan {index + 1}, burada {signer.name}
                 </span>
                 <input
                   className="field-input"
@@ -168,14 +165,14 @@ export function SaveTemplateDialog({
                 />
                 {signer.role === "approver" ? (
                   <span className="text-xs text-(--tertiary)">
-                    Approves or rejects, with no fields.
+                    Alan içermez; yalnızca onaylar veya reddeder.
                   </span>
                 ) : null}
               </label>
             ))}
             {hasRepeatedRoleName ? (
               <p className="text-xs font-semibold text-(--danger)" role="alert">
-                Give each signer a different name.
+                Her imzalayana farklı bir isim verin.
               </p>
             ) : null}
           </fieldset>
@@ -192,10 +189,10 @@ export function SaveTemplateDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              İptal
             </ShellButton>
             <ShellButton disabled={!canSave} loading={isSaving} type="submit">
-              {isSaving ? "Saving..." : "Save template"}
+              {isSaving ? "Saving..." : "Şablonu kaydet"}
             </ShellButton>
           </div>
         </form>

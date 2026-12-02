@@ -43,7 +43,7 @@ import type { SignupMode } from "@/lib/signup-policy";
 // The administrator's part of Settings: what the install is called, who can
 // sign up, where email comes from, and whether email works yet.
 
-const GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again.";
+const GENERIC_ERROR_MESSAGE = "Bir şeyler yanlış gitti. Lütfen tekrar deneyin.";
 const RESEND_DOMAINS_URL = "https://resend.com/domains";
 const RESEND_MARKETPLACE_URL = "https://vercel.com/marketplace/resend";
 
@@ -79,18 +79,18 @@ const signupModeOptions: Array<{
 }> = [
   {
     description:
-      "Only people whose email address is at one of your domains can create an account.",
-    label: "People at my organization",
+      "Sadece e-posta adresi sizin alanlarınızdan birinde olan kişiler hesap oluşturabilir.",
+    label: "Organizasyonumda bulunan kişiler",
     value: "domains",
   },
   {
-    description: "Nobody new can create an account.",
-    label: "Nobody",
+    description: "Yeni kimse hesap oluşturamaz.",
+    label: "Kimse",
     value: "closed",
   },
   {
-    description: "Anyone who finds this site can create an account.",
-    label: "Anyone",
+    description: "Bu siteyi bulan herkes hesap oluşturabilir.",
+    label: "Herkes",
     value: "open",
   },
 ];
@@ -218,7 +218,7 @@ export function OrganizationSettings({
       setValues(payload.settings);
       setSavedConsentDisclosure(payload.settings.consentDisclosure);
       setEmailRevision((revision) => revision + 1);
-      setFeedback({ message: "Organization settings saved.", tone: "success" });
+      setFeedback({ message: "Organizasyon ayarları kaydedildi.", tone: "success" });
       // The header and the accent color come from the layout around this
       // page, which only looks them up again when asked to.
       router.refresh();
@@ -238,13 +238,12 @@ export function OrganizationSettings({
     >
       <div className="space-y-8">
         <div className="space-y-2">
-          <p className="section-eyebrow">Administrator</p>
+          <p className="section-eyebrow">Yönetici</p>
           <h2 className="text-2xl font-extrabold tracking-[-0.03em] text-(--fg)">
-            Organization
+            Organizasyon
           </h2>
           <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-            These settings apply to everyone who uses this site. Only you, the
-            administrator, can see and change them.
+            Bu ayarlar bu siteyi kullanan herkese uygulanır. Sadece siz, yönetici, bunları görebilir ve değiştirebilirsiniz.
           </p>
         </div>
 
@@ -265,7 +264,7 @@ export function OrganizationSettings({
               disabled={isSaving}
               error={errors.organizationName}
               helper="Shown in the header and in every email this site sends."
-              label="Organization name"
+              label="Organizasyon adı"
               name="organization-name"
               onChange={handleChange("organizationName")}
               readOnly={false}
@@ -289,12 +288,12 @@ export function OrganizationSettings({
 
           <fieldset className="space-y-4 border-t border-(--border) pt-8">
             <legend className="float-left mb-4 w-full text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-              Who can create an account
+              Hesap oluşturabilir
             </legend>
             <p className="clear-both max-w-2xl text-sm leading-6 text-(--secondary)">
               {values.part11Mode
-                ? "Part 11 mode is on, so this covers signers too. A Part 11 envelope goes only to someone with an account here whose identity an administrator has confirmed under People, so choose a rule that lets the people you send to create one."
-                : "This is about people who send documents. People who are sent a document to sign don't need an account."}
+                ? "Part 11 modu etkin, bu yüzden imzacılar da bu kurala tabidir. Bir Part 11 zarf sadece bir yönetici tarafından 'Kişiler' altında kimliği doğrulanmış olan burada hesabı olan birine gönderilir, bu yüzden gönderdiğiniz kişilere hesap oluşturabilme hakkı veren bir kural seçin."
+                : "Bu, belgeler gönderen kişilerle ilgilidir. İmzalamak için belge gönderilen kişilerin hesaba ihtiyacı yoktur."}
             </p>
             <div className="space-y-3">
               {signupModeOptions.map((option) => (
@@ -328,7 +327,7 @@ export function OrganizationSettings({
                   disabled={isSaving}
                   error={errors.allowedEmailDomains}
                   helper="Separate several domains with commas."
-                  label="Email domains"
+                  label="E-posta alan adları"
                   name="allowed-email-domains"
                   onChange={handleChange("allowedEmailDomains")}
                   placeholder="yourcompany.com"
@@ -341,7 +340,7 @@ export function OrganizationSettings({
 
           <div className="space-y-5 border-t border-(--border) pt-8">
             <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-              Email addresses
+              E-posta adresleri
             </h3>
             <div className="grid gap-4 sm:grid-cols-2">
               <FieldShell
@@ -349,10 +348,10 @@ export function OrganizationSettings({
                 error={errors.senderAddress}
                 helper={
                   values.senderAddressFromEnv
-                    ? "Set by the RESEND_FROM_EMAIL environment variable."
-                    : "The address emails come from, at a domain you own. A subdomain such as notifications@sign.yourcompany.com keeps this site's mail apart from your everyday email."
+                    ? "RESEND_FROM_EMAIL ortam değişkeniyle ayarlanır."
+                    : "E-postaların gönderildiği adres, sahip olduğunuz bir etki alanına aittir. notifications@sign.yourcompany.com gibi bir alt etki alanı, bu sitenin postalarını günlük e-postanızdan ayırır."
                 }
-                label="Send email from"
+                label="E-posta gönderimi şu adresten"
                 name="sender-address"
                 onChange={handleChange("senderAddress")}
                 placeholder="sign@yourcompany.com"
@@ -365,10 +364,10 @@ export function OrganizationSettings({
                 error={errors.supportAddress}
                 helper={
                   values.supportAddressFromEnv
-                    ? "Set by the SUPPORT_EMAIL environment variable."
-                    : "Where replies and questions from signers go."
+                    ? "SUPPORT_EMAIL ortam değişkeniyle ayarlanır."
+                    : "İmzalayanlardan gelen yanıtlar ve soruların gideceği yer."
                 }
-                label="Support address"
+                label="Destek adresi"
                 name="support-address"
                 onChange={handleChange("supportAddress")}
                 placeholder="help@yourcompany.com"
@@ -383,18 +382,17 @@ export function OrganizationSettings({
             <div className="space-y-5 border-t border-(--border) pt-8">
               <div className="space-y-2">
                 <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-                  Your terms and privacy policy
+                  Şartlar ve gizlilik politikanız
                 </h3>
                 <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-                  Optional. Links to pages on your own website, shown in the
-                  footer of this site and of its emails.
+                  İsteğe bağlı. Bu site ve e-postalarının alt bölümünde gösterilen kendi web sitenizdeki sayfaların bağlantıları.
                 </p>
               </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <FieldShell
                   disabled={isSaving}
                   error={errors.termsUrl}
-                  label="Terms link"
+                  label="Şartlar bağlantısı"
                   name="terms-url"
                   onChange={handleChange("termsUrl")}
                   placeholder="https://yourcompany.com/terms"
@@ -404,7 +402,7 @@ export function OrganizationSettings({
                 <FieldShell
                   disabled={isSaving}
                   error={errors.privacyUrl}
-                  label="Privacy policy link"
+                  label="Gizlilik politikası bağlantısı"
                   name="privacy-url"
                   onChange={handleChange("privacyUrl")}
                   placeholder="https://yourcompany.com/privacy"
@@ -413,15 +411,15 @@ export function OrganizationSettings({
                 />
               </div>
               <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-                Without a privacy policy link, signers see{" "}
+                Gizlilik politikası bağlantısı olmadan, imzalayanlar{" "}
                 <a
                   className="font-semibold text-(--accent-ink) underline decoration-[rgb(var(--accent-rgb)/0.35)] underline-offset-4"
                   href="/signer-privacy"
                   target="_blank"
                 >
-                  a notice built from these settings
+                  bu ayarlarla oluşturulan bir bildirim görür
                 </a>
-                . Check that it is right for your organization.
+                . Kurumunuz için doğru olduğundan emin olun.
               </p>
             </div>
           ) : null}
@@ -430,14 +428,10 @@ export function OrganizationSettings({
             <div className="space-y-5 border-t border-(--border) pt-8">
               <div className="space-y-2">
                 <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-                  What signers agree to before signing
+                  İmzalayanların imzadan önce kabul ettiği şeyler
                 </h3>
                 <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-                  Optional. Signers read this and tick a box to agree to use
-                  electronic records and signatures before they sign. Leave it
-                  empty to use the standard text, or press &ldquo;Start from the
-                  standard text&rdquo; to edit it. The words each signer saw are
-                  kept with their record.
+                  İsteğe bağlı. İmzalayanlar bunu okur ve imzadan önce elektronik kayıtlar ve imzaları kullanmayı kabul etmek için bir kutuyu işaretler. Standart metni kullanmak için boş bırakın veya "Standart metinden başla" butonuna basın. Her imzalayanın gördüğü kelimeler kayıtlarıyla birlikte saklanır.
                 </p>
               </div>
               <Field className="gap-2 text-sm">
@@ -445,7 +439,7 @@ export function OrganizationSettings({
                   className="text-[0.8125rem] font-semibold text-(--secondary)"
                   htmlFor="consent-disclosure"
                 >
-                  Disclosure text
+                  Açıklama metni
                 </FieldLabel>
                 <Textarea
                   aria-describedby="consent-disclosure-description"
@@ -460,7 +454,7 @@ export function OrganizationSettings({
                   maxLength={6000}
                   name="consent-disclosure"
                   onChange={(event) => setConsentDisclosure(event.target.value)}
-                  placeholder="Standard text"
+                  placeholder="Standart metin"
                   value={values.consentDisclosure}
                 />
                 {errors.consentDisclosure ? (
@@ -475,10 +469,7 @@ export function OrganizationSettings({
                     className="text-xs leading-5 text-(--tertiary)"
                     id="consent-disclosure-description"
                   >
-                    Separate paragraphs with a blank line. Start a line with ##
-                    and a space to make a heading. Write {"{sender}"} where the
-                    sender&apos;s name goes and {"{contact}"} where the address
-                    to write to goes.
+                    Paragrafları boş bir satırla ayırın. Başlık yapmak için bir satırı ## ve bir boşlukla başlatın. Yazın {"{sender}"} gönderenin adının geçeceği yer ve {"{contact}"} yazılacak adresin olduğu yer.
                   </FieldDescription>
                 )}
                 <p className="text-xs leading-5 text-(--secondary)">
@@ -493,7 +484,7 @@ export function OrganizationSettings({
                   }
                   variant="secondary"
                 >
-                  Start from the standard text
+                  Standart metinden başla
                 </ShellButton>
                 {values.consentDisclosure.length > 0 ? (
                   <ShellButton
@@ -501,7 +492,7 @@ export function OrganizationSettings({
                     onClick={() => setConsentDisclosure("")}
                     variant="ghost"
                   >
-                    Use the standard text
+                    Standart metni kullan
                   </ShellButton>
                 ) : null}
               </div>
@@ -511,14 +502,10 @@ export function OrganizationSettings({
           <div className="space-y-5 border-t border-(--border) pt-8">
             <div className="space-y-2">
               <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-                How long to keep finished documents
+                Bitmiş belgeleri ne kadar tutulacak
               </h3>
               <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-                Optional. After this many days a completed, declined or voided
-                envelope is deleted with its audit trail. Its sender is emailed
-                30 days before. Leave empty to keep them until someone deletes
-                them. Many records must be kept for years, so check what applies
-                to you before setting this.
+                İsteğe bağlı. Bu günlerden sonra tamamlanmış, reddedilmiş veya geçersiz kılınmış zarf ile birlikte denetim izi silinir. Gönderen 30 gün önce e-posta ile bilgilendirilir. Boş bırakırsanız, birisi silene kadar saklanırlar. Birçok kayıt yıllarca tutulmalıdır, bu yüzden bunu ayarlamadan önce size uygulanacağını kontrol edin.
               </p>
             </div>
             <div className="max-w-xs">
@@ -527,13 +514,13 @@ export function OrganizationSettings({
                 error={errors.retentionDays}
                 helper={
                   values.part11Mode
-                    ? "Off while Part 11 mode is on: those records are deleted by hand only."
+                    ? "Part 11 modu açıkken kapalı: bu kayıtlar yalnızca elle silinir."
                     : undefined
                 }
-                label="Days to keep"
+                label="Tutulacak gün sayısı"
                 name="retention-days"
                 onChange={handleChange("retentionDays")}
-                placeholder="Keep until deleted"
+                placeholder="Silinene kadar tut"
                 readOnly={false}
                 value={values.retentionDays}
               />
@@ -541,7 +528,7 @@ export function OrganizationSettings({
           </div>
 
           <ShellButton className="w-fit" loading={isSaving} type="submit">
-            {isSaving ? "Saving..." : "Save organization settings"}
+            {isSaving ? "Saving..." : "Organizasyon ayarlarını kaydet"}
           </ShellButton>
         </form>
 
@@ -580,7 +567,7 @@ export function OrganizationSettings({
                   onClick={() => setIsDisclosureNoticeOpen(false)}
                   variant="secondary"
                 >
-                  Cancel
+                  İptal
                 </ShellButton>
                 <ShellButton onClick={() => void saveSettings(true)}>
                   {CUSTOM_DISCLOSURE_NOTICE.agree}
@@ -690,7 +677,7 @@ function EmailSetupPanel() {
         setTestResult(
           payload.test.sent
             ? {
-                message: `Test email sent to ${payload.test.to}. Check that inbox.`,
+                message: `Test e-postası ${payload.test.to} adresine gönderildi. Posta kutusunu kontrol edin.`,
                 tone: "success",
               }
             : { message: payload.test.message, tone: "error" },
@@ -715,7 +702,7 @@ function EmailSetupPanel() {
   return (
     <div className="space-y-5 border-t border-(--border) pt-8" id="email-setup">
       <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-        Email setup
+        E-posta ayarları
       </h3>
 
       {loadError ? (
@@ -726,7 +713,7 @@ function EmailSetupPanel() {
 
       {!summary ? (
         loadError ? null : (
-          <p className="text-sm text-(--secondary)">Checking email…</p>
+          <p className="text-sm text-(--secondary)">E-posta kontrol ediliyor…</p>
         )
       ) : (
         <div
@@ -779,7 +766,7 @@ function EmailSetupPanel() {
           >
             {pendingAction === "add_domain"
               ? "Adding..."
-              : `Set up ${status.domain}`}
+              : `${status.domain} ayarla`}
           </ShellButton>
         ) : null}
         {status?.state === "domain_pending" ? (
@@ -788,7 +775,7 @@ function EmailSetupPanel() {
             loading={pendingAction === "recheck"}
             onClick={() => void runAction("recheck")}
           >
-            {pendingAction === "recheck" ? "Checking..." : "Check DNS records"}
+            {pendingAction === "recheck" ? "Checking..." : "DNS kayıtlarını kontrol et"}
           </ShellButton>
         ) : null}
         {canSendTest ? (
@@ -800,14 +787,14 @@ function EmailSetupPanel() {
           >
             {pendingAction === "send_test"
               ? "Sending..."
-              : "Send me a test email"}
+              : "Bana bir test e-postası gönder"}
           </ShellButton>
         ) : null}
         {status?.state === "restricted_key" ||
         status?.state === "error" ||
         status?.state === "test_sender" ? (
           <ShellButton href={RESEND_DOMAINS_URL} variant="ghost">
-            Open Resend
+            Yeniden Gönder'i Aç
           </ShellButton>
         ) : null}
       </div>
@@ -1005,7 +992,7 @@ function DnsRecordsTable({
   if (records.length === 0) {
     return (
       <p className="text-sm leading-6 text-(--secondary)">
-        Resend did not list any records for {domain}. Open Resend to see them.
+        Resend, için herhangi bir kayıt listelemedi {domain}. Onları görmek için Resend’ı açın.
       </p>
     );
   }
@@ -1013,20 +1000,20 @@ function DnsRecordsTable({
   return (
     <div className="overflow-x-auto rounded-2xl border border-(--border)">
       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-        <caption className="sr-only">DNS records to add for {domain}</caption>
+        <caption className="sr-only">Eklemek için DNS kayıtları {domain}</caption>
         <thead>
           <tr className="border-b border-(--border) bg-(--surface) text-xs text-(--tertiary)">
             <th className="px-4 py-3 font-semibold" scope="col">
-              Type
+              Tür
             </th>
             <th className="px-4 py-3 font-semibold" scope="col">
-              Name
+              İsim
             </th>
             <th className="px-4 py-3 font-semibold" scope="col">
-              Value
+              Değer
             </th>
             <th className="px-4 py-3 font-semibold" scope="col">
-              Status
+              Durum
             </th>
           </tr>
         </thead>
@@ -1040,7 +1027,7 @@ function DnsRecordsTable({
                 {record.type}
                 {record.priority !== null ? (
                   <span className="block text-xs font-normal text-(--tertiary)">
-                    Priority {record.priority}
+                    Öncelik {record.priority}
                   </span>
                 ) : null}
               </td>
@@ -1051,7 +1038,7 @@ function DnsRecordsTable({
                 {record.value}
               </td>
               <td className="px-4 py-3 text-(--secondary)">
-                {record.status === "verified" ? "Found" : "Not found yet"}
+                {record.status === "verified" ? "Bulundu" : "Henüz bulunmadı"}
               </td>
             </tr>
           ))}

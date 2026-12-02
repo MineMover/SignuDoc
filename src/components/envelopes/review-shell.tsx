@@ -27,9 +27,9 @@ import {
 } from "@/lib/types/domain";
 import { getSignerPalette } from "./signer-palette";
 
-const envelopeSteps = ["Upload", "Signers", "Place fields", "Review"];
+const envelopeSteps = ["Yükle", "İmzacılar", "Alanları yerleştir", "Gözden geçir"];
 const redirectDelayMs = 1200;
-const defaultSendErrorMessage = "Failed to send. Please try again.";
+const defaultSendErrorMessage = "Gönderim başarısız oldu. Lütfen tekrar deneyin.";
 
 type ReviewShellProps = {
   envelopeId: string;
@@ -82,12 +82,12 @@ function describeSignatureLevel(level: SignatureLevel, providerName: string) {
     case "qualified":
       return `Qualified electronic signatures through ${providerName}`;
     default:
-      return "SignuDoc signatures";
+      return "SignuDoc imzaları";
   }
 }
 
 function buildSuccessMessage(firstSignerName: string) {
-  return `Envelope sent. ${firstSignerName} has been notified.`;
+  return `Zarf gönderildi. ${firstSignerName} bilgilendirildi.`;
 }
 
 export function ReviewShell({
@@ -191,8 +191,8 @@ export function ReviewShell({
     return (
       <div className="space-y-5">
         <PageHeader
-          description="Step 4 of 4 - Review and send"
-          title="New envelope"
+          description="4/4 Adım - Gözden geçir ve gönder"
+          title="Yeni zarf"
         />
         <StepIndicator current={4} steps={envelopeSteps} />
         <StatusPanel
@@ -201,11 +201,11 @@ export function ReviewShell({
               onClick={() => window.location.reload()}
               variant="secondary"
             >
-              Retry
+              Tekrar dene
             </ShellButton>
           }
-          description="We couldn't load this draft summary. Try again after checking the earlier steps."
-          title="Couldn't load the review summary"
+          description="Bu taslak özeti yüklenemedi. Önceki adımları kontrol ettikten sonra tekrar deneyin."
+          title="Gözden geçirme özeti yüklenemedi"
           tone="error"
         />
       </div>
@@ -216,18 +216,18 @@ export function ReviewShell({
     return (
       <div className="space-y-5">
         <PageHeader
-          description="Step 4 of 4 - Review and send"
-          title="New envelope"
+          description="4/4 Adım - Gözden geçir ve gönder"
+          title="Yeni zarf"
         />
         <StepIndicator current={4} steps={envelopeSteps} />
         <StatusPanel
           action={{
             href: `/envelopes/${envelopeId}/prepare`,
-            label: "Back to prepare",
+            label: "Hazırlama aşamasına dön",
           }}
-          description="Add signers and place fields before you review the final summary for this envelope."
-          eyebrow="Incomplete draft"
-          title="Nothing to review yet"
+          description="Bu zarf için nihai özeti gözden geçirmeden önce lütfen imzacıları ekleyin ve alanları yerleştirin."
+          eyebrow="Tamamlanmamış taslak"
+          title="Henüz incelemek için bir şey yok"
         />
       </div>
     );
@@ -261,8 +261,8 @@ export function ReviewShell({
   return (
     <div className="space-y-5">
       <PageHeader
-        description="Step 4 of 4 - Review and send"
-        title="New envelope"
+        description="4/4 Adım - Gözden geçir ve gönder"
+        title="Yeni zarf"
       />
 
       <StepIndicator current={4} steps={envelopeSteps} />
@@ -271,7 +271,7 @@ export function ReviewShell({
         <section className="notice notice-success" role="status">
           <p>{notice}</p>
           <p className="mt-0.5 font-medium text-(--secondary)">
-            Opening the envelope detail view...
+            Kapşon detay görünümü açılıyor...
           </p>
         </section>
       ) : null}
@@ -283,7 +283,7 @@ export function ReviewShell({
       >
         <div className="grid gap-5 lg:grid-cols-[minmax(0,0.4fr)_minmax(0,0.6fr)]">
           <article className="well flex flex-col gap-5 p-5 sm:p-6">
-            <p className="section-eyebrow">Document</p>
+            <p className="section-eyebrow">Belge</p>
             <div className="flex h-56 items-center justify-center">
               <DocumentThumbnail
                 envelopeId={envelopeId}
@@ -295,7 +295,7 @@ export function ReviewShell({
                 {activeRecord.title}
               </h2>
               <p className="text-sm leading-6 text-(--secondary)">
-                {activeRecord.filename} - {activeRecord.pageCount} pages -{" "}
+                {activeRecord.filename} - {activeRecord.pageCount} sayfa -{" "}
                 {activeRecord.sizeLabel}
               </p>
             </div>
@@ -304,7 +304,7 @@ export function ReviewShell({
           <article className="min-w-0">
             <div className="flex items-center justify-between gap-3 px-1">
               <h2 className="text-lg font-extrabold text-(--fg)">
-                Signing order
+                İmza sırası
               </h2>
               <span className="pill pill-neutral">
                 {describeSigningOrderCount(activeRecord.signers)}
@@ -353,14 +353,14 @@ export function ReviewShell({
                               className="size-2 rounded-full"
                               style={{ backgroundColor: palette.color }}
                             />
-                            Signer {signer.order}
-                            {signer.role === "approver" ? " · Approver" : ""}
+                            İmzalayan {signer.order}
+                            {signer.role === "approver" ? " · Onaylayan" : ""}
                           </span>
                         </div>
 
                         {signer.role === "approver" ? (
                           <p className="mt-2 text-sm leading-6 text-(--tertiary)">
-                            Approves or rejects the document. No fields.
+                            Belgeyi onaylar veya reddeder. Alan yok.
                           </p>
                         ) : (
                           <p
@@ -383,7 +383,7 @@ export function ReviewShell({
             {activeRecord.copyRecipients.length > 0 ? (
               <div className="well mt-3 p-4">
                 <p className="text-[0.9375rem] font-bold text-(--fg)">
-                  Copies when everyone has signed
+                  Herkes imzaladığında kopyalar
                 </p>
                 <ul className="mt-2 space-y-1 text-sm leading-6 text-(--secondary)">
                   {activeRecord.copyRecipients.map((recipient) => (
@@ -397,15 +397,15 @@ export function ReviewShell({
 
             <p className="notice notice-accent mt-4 font-medium">
               {signsAtTheSameTime
-                ? "After you send, everyone numbered 1 receives an email with a link to sign. Signers with the same number sign at the same time, and the next number is invited once they have all signed."
-                : "After you send, Signer 1 will receive an email with a link to sign. Each signer is notified in order after the previous signer completes."}
+                ? "Gönderdikten sonra, numarası 1 olan herkes imzalamak için bağlantı içeren bir e-posta alır. Aynı numaraya sahip imzalayanlar aynı anda imzalar ve hepsi imzaladıktan sonra bir sonraki numara davet edilir."
+                : "Gönderdikten sonra, İmzalayan 1 imzalamak için bağlantı içeren bir e-posta alır. Her imzalayan, önceki imzalayan tamamlandıktan sonra sırayla bilgilendirilir."}
             </p>
 
             <div className="well mt-4 p-4">
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="grid gap-1.5">
                   <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                    Signing deadline
+                    İmza son tarihi
                   </span>
                   <select
                     className="field-input"
@@ -417,7 +417,7 @@ export function ReviewShell({
                   >
                     {ENVELOPE_DEADLINE_DAY_OPTIONS.map((days) => (
                       <option key={days} value={days}>
-                        {days} days
+                        {days} gün
                       </option>
                     ))}
                   </select>
@@ -448,9 +448,7 @@ export function ReviewShell({
                 </label>
               </div>
               <p className="mt-3 text-sm leading-6 text-(--secondary)">
-                Signing links stop working at the deadline. Reminders go to the
-                signer whose turn it is until they sign. You can change both
-                later from the envelope.
+                İmza bağlantıları son tarihte çalışmaya durur. Hatırlatmalar, imzalamaya sıra gelen imzalayanlara imzalayana kadar gönderilir. Her ikisini de daha sonra kapşondan değiştirebilirsiniz.
               </p>
             </div>
 
@@ -458,7 +456,7 @@ export function ReviewShell({
               <div className="well mt-4 p-4">
                 <label className="grid gap-1.5">
                   <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                    Signature type
+                    İmza türü
                   </span>
                   <select
                     className="field-input"
@@ -482,14 +480,12 @@ export function ReviewShell({
                 </label>
                 <p className="mt-3 text-sm leading-6 text-(--secondary)">
                   {signatureLevel === "simple"
-                    ? "Signers sign here, and the finished PDF is sealed by this install."
+                    ? "İmzalayanlar burada imzalar ve bitmiş PDF bu kurulumla mühürlenir."
                     : `Each signer proves who they are at ${record.signingProvider.name} and signs with a certificate in their own name. ${signatureLevel === "qualified" ? "A qualified signature needs a qualified certificate, which not every signer has. " : ""}Which type a document needs is a legal question; this is not legal advice.`}
                 </p>
                 {providerLevelBlocked ? (
                   <p className="notice notice-danger mt-3" role="alert">
-                    These signatures are added one after another, so signers
-                    cannot sign at the same time. Give each signer their own
-                    step, or choose SignuDoc signatures.
+                    Bu imzalar birbiri ardına eklenir, bu yüzden imzalayanlar aynı anda imzalayamaz. Her imzalayıcıya kendi adımını verin veya SignuDoc imzalarını seçin.
                   </p>
                 ) : null}
               </div>
@@ -508,10 +504,10 @@ export function ReviewShell({
             href={`/envelopes/${envelopeId}/prepare`}
             variant="secondary"
           >
-            ← Back
+            ← Geri
           </ShellButton>
           <ShellButton disabled={!canSend} onClick={openConfirmation}>
-            Send envelope
+            Zarfı gönder
           </ShellButton>
         </div>
       </section>
@@ -522,7 +518,7 @@ export function ReviewShell({
           errorMessage={sendPhase === "error" ? sendError : null}
           firstSignerName={
             firstStepNames.length > 1
-              ? `${firstStepNames.slice(0, -1).join(", ")} and ${firstStepNames[firstStepNames.length - 1]}`
+              ? `${firstStepNames.slice(0, -1).join(", ")} ve ${firstStepNames[firstStepNames.length - 1]}`
               : (firstSigner?.name ?? "Signer 1")
           }
           firstStepSize={firstStepNames.length}
@@ -611,23 +607,22 @@ function SendConfirmationDialog({
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Send this envelope?</DialogTitle>
+            <DialogTitle>Bu zarf gönderilsin mi?</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-3 text-sm leading-6 text-(--secondary)">
                 <p>
-                  &quot;{title}&quot; will be sent to{" "}
+                  &quot;{title}&quot; şuraya gönderilecek{" "}
                   {describeSigningOrderPeople(signerCount, approverCount)}.{" "}
                   {peopleCount === 1
-                    ? `${firstSignerName} will be notified immediately.`
+                    ? `${firstSignerName} hemen bilgilendirilecek.`
                     : firstStepSize > 1
                       ? `${firstSignerName} will be notified immediately, ${approverCount > 0 ? "to act" : "to sign"} at the same time.`
                       : `The first ${firstLabel} (${firstSignerName}) will be notified immediately.`}{" "}
-                  The request expires in {deadlineDays} days.
+                  Talep süresi {deadlineDays} gün.
                 </p>
                 {signatureType ? (
                   <p>
-                    Signature type: {signatureType}. It cannot be changed once
-                    the envelope is sent.
+                    İmza türü: {signatureType}. Zarf gönderildikten sonra bu değiştirilemez.
                   </p>
                 ) : null}
               </div>
@@ -646,16 +641,14 @@ function SendConfirmationDialog({
                 }
               />
               <span className="text-sm leading-6 text-(--secondary)">
-                By sending, you confirm this document is an ordinary business
-                agreement and not a will, court order, legally required consumer
-                disclosure, or other{" "}
+                Göndererek, bu belgenin sıradan bir ticari sözleşme olduğunu; vasiyetname, mahkeme kararı, yasal olarak zorunlu tüketici beyanı veya diğer{" "}
                 <a
                   className="font-semibold text-(--accent-ink) underline decoration-[rgb(var(--accent-rgb)/0.35)] underline-offset-4"
                   href={PERMITTED_USE_PATH}
                   rel="noreferrer"
                   target="_blank"
                 >
-                  document that cannot be signed electronically
+                  elektronik olarak imzalanamayacak bir belge olmadığını onaylıyorsunuz
                 </a>
                 .
               </span>
@@ -674,14 +667,14 @@ function SendConfirmationDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              İptal
             </ShellButton>
             <ShellButton
               disabled={!isPermittedUseConfirmed}
               loading={isSending}
               onClick={onConfirm}
             >
-              {isSending ? "Sending..." : "Send now"}
+              {isSending ? "Sending..." : "Şimdi gönder"}
             </ShellButton>
           </div>
         </div>
@@ -694,7 +687,7 @@ function formatSignerFieldSummary(fields: readonly ReviewFieldSummaryLabel[]) {
   const fieldCount = fields.length;
 
   if (fieldCount === 0) {
-    return "No fields placed yet (0 fields)";
+    return "Henüz alan yerleştirilmedi (0 alan)";
   }
 
   return `(${fieldCount} field${fieldCount === 1 ? "" : "s"})`;

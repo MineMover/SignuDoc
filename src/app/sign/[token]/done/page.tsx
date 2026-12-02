@@ -20,8 +20,8 @@ export default async function SignDonePage({
   if (status === "voided") {
     return (
       <SigningStateScreen
-        description="The sender cancelled this document. No further action is needed."
-        title="This envelope has been voided"
+        description="Gönderen bu belgeyi iptal etti. Başka bir işlem yapmanıza gerek yok."
+        title="Bu zarf geçersiz kılındı"
       />
     );
   }
@@ -29,8 +29,8 @@ export default async function SignDonePage({
   if (status === "declined") {
     return (
       <SigningStateScreen
-        description="A signer declined, or an approver rejected, this document. No further action is needed."
-        title="This envelope has been declined"
+        description="Bir imzalayan reddetti veya bir onaylayan bu belgeyi reddetti. Başka bir işlem yapmanıza gerek yok."
+        title="Bu zarf reddedildi"
       />
     );
   }

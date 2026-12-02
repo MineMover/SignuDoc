@@ -1,7 +1,7 @@
 import { Brand } from "@/components/layout/brand";
 import { PublicLegalFooter } from "@/components/layout/public-legal-links";
 
-const fallbackEnvelopeTitle = "this document";
+const fallbackEnvelopeTitle = "bu belge";
 
 type SigningDoneShellProps = {
   /** An approver approved, rather than a signer signing. */
@@ -55,22 +55,21 @@ export function SigningDoneShell({
           </div>
 
           <h1 className="mt-7 text-[clamp(1.875rem,4.5vw,2.375rem)] font-extrabold tracking-[-0.035em] text-(--fg)">
-            You&apos;re all done.
+            İşleminiz tamamlandı.
           </h1>
           <p className="mx-auto mt-4 max-w-[480px] text-base leading-7 text-(--secondary)">
-            Your {approved ? "approval" : "signature"} has been recorded for{" "}
+            Sizin {approved ? "approval" : "signature"} için kaydedildi{" "}
             <span className="font-bold text-(--fg)">
               &quot;{resolvedEnvelopeTitle}&quot;
             </span>
             .
           </p>
           <p className="mx-auto mt-3 max-w-[480px] text-base leading-7 text-(--secondary)">
-            You&apos;ll receive an email with the signed document once all
-            parties have signed.
+            Tüm taraflar imzaladığında, imzalı belgenin yer aldığı bir e-posta alacaksınız.
           </p>
           {embedded ? null : (
             <p className="mt-8 inline-flex rounded-full bg-(--surface) px-4 py-2 text-sm font-semibold text-(--secondary)">
-              You can close this tab.
+              Bu sekmeyi kapatabilirsiniz.
             </p>
           )}
         </section>

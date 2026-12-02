@@ -28,16 +28,16 @@ const SECONDS_PER_DAY = 24 * 60 * 60;
 /** "Off", "Every day", "Every 3 days", "Every week". */
 export function formatReminderInterval(intervalDays: number | null): string {
   if (intervalDays === null) {
-    return "Off";
+    return "Kapalı";
   }
 
   if (intervalDays === 1) {
-    return "Every day";
+    return "Her gün";
   }
 
   return intervalDays === 7
-    ? "Every week"
-    : `Every ${String(intervalDays)} days`;
+    ? "Her hafta"
+    : `Her ${String(intervalDays)} gün`;
 }
 
 /**

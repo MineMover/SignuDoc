@@ -114,19 +114,19 @@ export async function submitPublicContactMessage(
     const emailService = createEmailService({ env });
     const deliveryResult = await emailService.send({
       htmlBody: [
-        "<p>A new public contact request was submitted through SignuDoc.</p>",
-        `<p><strong>Name:</strong> ${escapeHtml(parsedInput.name)}<br /><strong>Email:</strong> ${escapeHtml(parsedInput.email)}<br /><strong>Submitted at:</strong> ${escapeHtml(submittedAt)}</p>`,
-        `<p><strong>Message:</strong><br />${escapedMessageHtml}</p>`,
+        "<p>SignuDoc üzerinden yeni bir genel iletişim talebi gönderildi.</p>",
+        `<p><strong>İsim:</strong> ${escapeHtml(parsedInput.name)}<br /><strong>E-posta:</strong> ${escapeHtml(parsedInput.email)}<br /><strong>Gönderilme tarihi:</strong> ${escapeHtml(submittedAt)}</p>`,
+        `<p><strong>Mesaj:</strong><br />${escapedMessageHtml}</p>`,
       ].join(""),
       replyTo: parsedInput.email,
-      subject: `[Contact] ${parsedInput.name}`,
+      subject: `[İletişim] ${parsedInput.name}`,
       template: "contact_form",
       textBody: [
-        "A new public contact request was submitted through SignuDoc.",
+        "SignuDoc üzerinden yeni bir genel iletişim talebi gönderildi.",
         "",
-        `Name: ${parsedInput.name}`,
-        `Email: ${parsedInput.email}`,
-        `Submitted at: ${submittedAt}`,
+        `İsim: ${parsedInput.name}`,
+        `E-posta: ${parsedInput.email}`,
+        `Gönderildi: ${submittedAt}`,
         "",
         "Message:",
         parsedInput.message,

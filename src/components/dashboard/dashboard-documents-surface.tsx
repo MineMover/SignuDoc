@@ -22,9 +22,9 @@ export type DashboardView = "all" | "mine" | "team";
 const dashboardViews: readonly DashboardView[] = ["mine", "team", "all"];
 
 const viewLabels: Record<DashboardView, string> = {
-  all: "Everyone's",
-  mine: "Mine",
-  team: "My team",
+  all: "Tümü",
+  mine: "Benimkiler",
+  team: "Ekibim",
 };
 
 /** The view named in the address, or one's own envelopes. */
@@ -57,6 +57,15 @@ export const filterOptions: readonly DashboardFilter[] = [
   "Voided",
 ];
 
+const filterLabelMap: Record<DashboardFilter, string> = {
+  All: "Tümü",
+  Draft: "Taslak",
+  Sent: "Gönderildi",
+  Completed: "Tamamlandı",
+  Declined: "Reddedildi",
+  Voided: "İptal Edildi",
+};
+
 export const dashboardStatusFilterMap: Record<
   Exclude<DashboardFilter, "All">,
   EnvelopeStatus
@@ -69,14 +78,14 @@ export const dashboardStatusFilterMap: Record<
 };
 
 const documentsDescription =
-  "Track drafts, sent envelopes, and completed agreements in one place.";
+  "Taslakları, gönderilen zarfları ve tamamlanan sözleşmeleri tek bir yerden takip edin.";
 
 const statusLabelMap: Record<EnvelopeStatus, string> = {
-  completed: "Completed",
-  declined: "Declined",
-  draft: "Draft",
-  sent: "Sent",
-  voided: "Voided",
+  completed: "Tamamlandı",
+  declined: "Reddedildi",
+  draft: "Taslak",
+  sent: "Gönderildi",
+  voided: "İptal Edildi",
 };
 
 const statusPillClasses: Record<EnvelopeStatus, string> = {
@@ -137,7 +146,7 @@ export function DashboardDocumentsHeader({
         className="size-[1.125rem]"
         strokeWidth={2.4}
       />
-      New envelope
+      Yeni zarf
     </>
   );
 
@@ -153,21 +162,21 @@ export function DashboardDocumentsHeader({
         }
         description={
           view === "all"
-            ? "Every envelope in your organization, whoever sent it."
+            ? "Kim tarafından gönderilmiş olursa olsun, kuruluşunuzdaki tüm zarflar."
             : view === "team"
               ? "Your envelopes, and the ones your teammates have sent."
               : documentsDescription
         }
         title={
           view === "all"
-            ? "All envelopes"
+            ? "Tüm zarflar"
             : view === "team"
               ? "Team envelopes"
               : "Documents"
         }
       />
       {view && interactive && views.length > 1 ? (
-        <nav aria-label="Whose envelopes" className="segmented self-start">
+        <nav aria-label="Kimin zarfları" className="segmented self-start">
           {views.map((option) => (
             <Link
               aria-current={view === option ? "page" : undefined}
@@ -205,7 +214,7 @@ export function DashboardDocumentsPanel({
     <section className="space-y-4" data-animate="enter" data-animate-delay="1">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div
-          aria-label="Filter documents"
+          aria-label="Belgeleri filtrele"
           className="segmented self-start"
           role="group"
         >
@@ -219,7 +228,7 @@ export function DashboardDocumentsPanel({
                   data-active={isActive}
                   key={filter}
                 >
-                  {filter}
+                  {filterLabelMap[filter]}
                 </span>
               );
             }
@@ -232,7 +241,7 @@ export function DashboardDocumentsPanel({
                 onClick={() => onFilterChange?.(filter)}
                 type="button"
               >
-                {filter}
+                {filterLabelMap[filter]}
               </button>
             );
           })}
@@ -247,11 +256,11 @@ export function DashboardDocumentsPanel({
           <label className="flex min-h-[2.625rem] w-full items-center gap-2.5 rounded-xl bg-white px-3.5 text-(--tertiary) transition focus-within:ring-3 focus-within:ring-ring/50">
             <SearchIcon aria-hidden="true" className="size-4 shrink-0" />
             <input
-              aria-label="Search by title or email..."
+              aria-label="Başlığa veya e-postaya göre ara..."
               className="min-w-0 flex-1 bg-transparent py-2 text-sm text-(--fg) outline-none placeholder:text-(--placeholder)"
               name="q"
               onChange={interactive ? onSearchChange : undefined}
-              placeholder="Search by title or email..."
+              placeholder="Başlığa veya e-postaya göre ara..."
               readOnly={!interactive}
               tabIndex={interactive ? undefined : -1}
               type="search"
@@ -274,21 +283,21 @@ export function DashboardDocumentsPanel({
       {!isError && (hasSeededEnvelopes || pagination?.newerHref) ? (
         <div className="flex flex-wrap items-center justify-between gap-3 px-1">
           <p className="text-[0.8125rem] text-(--tertiary)">
-            Showing {filteredEnvelopes.length} of {envelopes.length} envelopes
+            Gösteriliyor {filteredEnvelopes.length} toplam {envelopes.length} zarflar
             {pagination?.newerHref || pagination?.olderHref
-              ? " on this page"
+              ? " bu sayfadaki"
               : ""}
           </p>
           {interactive && (pagination?.newerHref || pagination?.olderHref) ? (
-            <nav aria-label="Pages" className="flex items-center gap-2">
+            <nav aria-label="Sayfalar" className="flex items-center gap-2">
               {pagination.newerHref ? (
                 <ShellButton href={pagination.newerHref} variant="secondary">
-                  Newer
+                  Daha Yeni
                 </ShellButton>
               ) : null}
               {pagination.olderHref ? (
                 <ShellButton href={pagination.olderHref} variant="secondary">
-                  Older
+                  Daha Eski
                 </ShellButton>
               ) : null}
             </nav>
@@ -327,14 +336,14 @@ function ErrorBanner({ interactive, onRetry }: ErrorBannerProps) {
       role="alert"
     >
       <p className="text-sm font-semibold text-(--danger)">
-        We couldn&apos;t load your documents. Please try again.
+        Belgeleriniz yüklenemedi. Lütfen tekrar deneyin.
       </p>
       {interactive ? (
         <ShellButton onClick={onRetry} variant="secondary">
-          Retry
+          Tekrar Dene
         </ShellButton>
       ) : (
-        <StaticShellButton variant="secondary">Retry</StaticShellButton>
+        <StaticShellButton variant="secondary">Tekrar Dene</StaticShellButton>
       )}
     </div>
   );
@@ -385,7 +394,7 @@ function EnvelopeCard({
         </span>
         {envelope.senderLabel ? (
           <span className="block truncate text-[0.8125rem] text-(--secondary)">
-            <span className="sr-only">Sent by </span>
+            <span className="sr-only">Gönderen: </span>
             {envelope.senderLabel}
           </span>
         ) : null}
@@ -409,7 +418,7 @@ function EnvelopeCard({
           {envelope.statusLabel}
         </span>
         <span className="text-xs text-(--tertiary)">
-          <span className="sr-only">Created </span>
+          <span className="sr-only">Oluşturuldu </span>
           {envelope.createdAtLabel}
         </span>
       </span>
@@ -442,7 +451,7 @@ function UploadCard({ interactive }: { interactive: boolean }) {
       <span className="inline-flex size-11 items-center justify-center rounded-[0.875rem] bg-(--accent-soft) text-(--accent)">
         <PlusIcon aria-hidden="true" className="size-5" strokeWidth={2.4} />
       </span>
-      Upload a PDF
+      PDF Yükle
     </>
   );
   const className =
@@ -470,19 +479,19 @@ function NoResultsState({ interactive, onReset }: NoResultsStateProps) {
     <div className="panel px-6 py-12 text-center">
       <div className="mx-auto max-w-md space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          No documents match your search
+          Aramanızla eşleşen belge bulunamadı
         </h2>
         <p className="text-sm leading-6 text-(--secondary)">
-          Try a different title, signer email, or status filter.
+          Farklı bir başlık, imzalayan e-posta adresi veya durum filtresi deneyin.
         </p>
         <div className="flex justify-center pt-2">
           {interactive ? (
             <ShellButton onClick={onReset} variant="secondary">
-              Reset filters
+              Filtreleri Sıfırla
             </ShellButton>
           ) : (
             <StaticShellButton variant="secondary">
-              Reset filters
+              Filtreleri Sıfırla
             </StaticShellButton>
           )}
         </div>

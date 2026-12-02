@@ -38,7 +38,7 @@ import {
   validateEnvelopeTitle,
 } from "@/lib/upload-validation";
 
-const envelopeSteps = ["Upload", "Signers", "Place fields", "Review"];
+const envelopeSteps = ["Yükle", "İmzacılar", "Alanları Yerleştir", "Gözden Geçir"];
 const MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024;
 
 type UploadErrorCode = "invalid-type" | "preview-unavailable" | "too-large";
@@ -120,11 +120,11 @@ function UploadShellLayout({
       <PageHeader
         action={
           <Link className="btn-quiet min-h-11 px-4" href="/templates">
-            Start from a template
+            Şablondan başlat
           </Link>
         }
-        description="Step 1 of 4 - Upload document"
-        title="New envelope"
+        description="Adım 1 / 4 - Belge yükleme"
+        title="Yeni zarf"
       />
 
       <StepIndicator current={1} steps={envelopeSteps} />
@@ -139,18 +139,18 @@ function UploadShellLayout({
             disabled={isBusy}
             error={titleError ?? undefined}
             helper={titleHelper ?? undefined}
-            label="Envelope title"
+            label="Zarf başlığı"
             maxLength={ENVELOPE_TITLE_MAX_LENGTH}
             name="envelope-title"
             onChange={onTitleChange}
-            placeholder="e.g., NDA - Client Bravo"
+            placeholder="Örn. Gizlilik Sözleşmesi - Müşteri Bravo"
             readOnly={false}
             value={title}
           />
 
           <div
             aria-busy={isBusy}
-            aria-label="Document upload dropzone"
+            aria-label="Belge yükleme alanı"
             className={cn(
               "cursor-pointer rounded-[1.25rem] border-2 border-dashed px-6 py-10 text-center transition sm:px-10 sm:py-12",
               dropzoneClasses,
@@ -167,7 +167,7 @@ function UploadShellLayout({
               {isBusy ? (
                 <>
                   <div
-                    aria-label="Upload progress"
+                    aria-label="Yükleme durumu"
                     className="h-2 w-full max-w-sm overflow-hidden rounded-full bg-white"
                     role="progressbar"
                   >
@@ -175,10 +175,10 @@ function UploadShellLayout({
                   </div>
                   <div className="space-y-1.5">
                     <p className="text-lg font-bold tracking-[-0.02em] text-(--fg)">
-                      Uploading...
+                      Yükleniyor...
                     </p>
                     <p className="text-sm leading-6 text-(--secondary)">
-                      Validating the PDF before you continue to signer setup.
+                      İmzacı ayarlarına geçmeden önce PDF doğrulanıyor.
                     </p>
                   </div>
                 </>
@@ -193,17 +193,17 @@ function UploadShellLayout({
                   </span>
                   <div className="space-y-1.5">
                     <p className="text-lg font-bold tracking-[-0.02em] text-(--fg)">
-                      Drag and drop your PDF here
+                      PDF dosyanızı buraya sürükleyip bırakın
                     </p>
                     <p className="text-sm text-(--secondary)">
-                      or{" "}
+                      veya{" "}
                       <span className="font-bold text-(--accent-ink) underline decoration-[rgb(var(--accent-rgb)/0.35)] underline-offset-4">
-                        click to browse
+                        taraymak için tıklayın
                       </span>
                     </p>
                   </div>
                   <p className="text-[0.8125rem] font-medium text-(--tertiary)">
-                    PDF only - 20 MB max
+                    Sadece PDF - Maks. 20 MB
                   </p>
                 </>
               )}
@@ -252,7 +252,7 @@ function UploadShellLayout({
                 type="button"
                 variant="outline"
               >
-                Remove
+                Kaldır
               </Button>
             </section>
           ) : null}
@@ -391,7 +391,7 @@ export function UploadShell({ directUploadPrefix = null }: UploadShellProps) {
         error:
           payload && typeof payload === "object" && "error" in payload
             ? (payload.error ?? "Something went wrong. Please try again.")
-            : "Something went wrong. Please try again.",
+            : "Bir şeyler yanlış gitti. Lütfen tekrar deneyin.",
       };
     }
 
@@ -567,7 +567,7 @@ export function UploadShell({ directUploadPrefix = null }: UploadShellProps) {
         router.push(redirectPath);
       });
     } catch {
-      setErrorMessage("Something went wrong. Please try again.");
+      setErrorMessage("Bir şeyler yanlış gitti. Lütfen tekrar deneyin.");
       setIsCreatingDraft(false);
     }
   }
@@ -603,7 +603,7 @@ export function UploadShell({ directUploadPrefix = null }: UploadShellProps) {
     >
       <input
         accept=".pdf,application/pdf"
-        aria-label="Upload PDF"
+        aria-label="PDF Yükle"
         className="sr-only"
         onChange={handleInputChange}
         ref={fileInputRef}

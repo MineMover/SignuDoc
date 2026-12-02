@@ -22,13 +22,13 @@ function getAuthNavAction(pathname: string): AuthNavAction {
   if (pathname === "/signup") {
     return {
       href: "/login",
-      label: "Log in",
+      label: "Giriş yap",
     };
   }
 
   return {
     href: "/signup",
-    label: "Sign up",
+    label: "Kayıt ol",
   };
 }
 
@@ -45,7 +45,7 @@ export function AuthShell({ children }: AuthShellProps) {
         <div className="page-width flex items-center justify-between gap-4 py-4">
           <Brand href="/" />
           <nav
-            aria-label="Public navigation"
+            aria-label="Genel gezinme"
             className="flex items-center gap-3"
           >
             <PublicSessionMenu>

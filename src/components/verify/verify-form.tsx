@@ -59,7 +59,7 @@ export function VerifyForm() {
 
       setAnswer(payload);
     } catch {
-      setError("The file could not be read.");
+      setError("Dosya okunamadı.");
     } finally {
       setIsChecking(false);
     }
@@ -69,14 +69,14 @@ export function VerifyForm() {
     <div className="space-y-6">
       <label className="block cursor-pointer rounded-[1.25rem] border-2 border-dashed border-(--border-strong) bg-(--surface) px-6 py-8 text-center transition hover:border-(--accent) hover:bg-(--accent-softer)">
         <span className="block text-[0.9375rem] font-bold text-(--fg)">
-          Choose a signed PDF or audit certificate
+          İmzalı bir PDF veya denetim sertifikası seçin
         </span>
         <span className="mt-1 block text-sm text-(--secondary)">
-          The file stays on your device. Only its SHA-256 fingerprint is sent.
+          Dosya cihazınızda kalır. Yalnızca SHA-256 parmak izi gönderilir.
         </span>
         <input
           accept="application/pdf,.pdf"
-          aria-label="PDF to verify"
+          aria-label="Doğrulanacak PDF"
           className="mx-auto mt-4 block max-w-full text-sm text-(--secondary) file:mr-3 file:min-h-10 file:cursor-pointer file:rounded-xl file:border-0 file:bg-(--accent) file:px-4 file:text-sm file:font-bold file:text-white hover:file:bg-(--accent-hover)"
           // One file at a time, so a verdict cannot land on the wrong one.
           disabled={isChecking}

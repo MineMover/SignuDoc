@@ -106,18 +106,18 @@ function buildEmailVerificationMessage(input: {
 }) {
   const { productName } = input.branding;
   const textBody = [
-    `Hi ${input.name},`,
+    `Merhaba ${input.name},`,
     "",
-    `Verify your email address to finish setting up your ${productName} sender account:`,
+    `${productName} gönderici hesabınızın kurulumunu tamamlamak için lütfen e-posta adresinizi doğrulayın:`,
     input.url,
     "",
-    "If you didn't request this, you can ignore this email.",
+    "Bu işlemi siz talep etmediyseniz bu e-postayı görmezden gelebilirsiniz.",
   ].join("\n");
   const htmlBody = [
-    `<p>Hi ${escapeHtml(input.name)},</p>`,
-    `<p>Verify your email address to finish setting up your ${escapeHtml(productName)} sender account.</p>`,
-    `<p><a href="${escapeHtml(input.url)}">Verify your email</a></p>`,
-    "<p>If you didn't request this, you can ignore this email.</p>",
+    `<p>Merhaba ${escapeHtml(input.name)},</p>`,
+    `<p>${escapeHtml(productName)} gönderici hesabınızın kurulumunu tamamlamak için lütfen e-posta adresinizi doğrulayın.</p>`,
+    `<p><a href="${escapeHtml(input.url)}">E-postanızı doğrulayın</a></p>`,
+    "<p>Bu işlemi siz talep etmediyseniz bu e-postayı görmezden gelebilirsiniz.</p>",
   ].join("");
   const legalFooter = withUserEmailLegalFooter(
     {
@@ -129,7 +129,7 @@ function buildEmailVerificationMessage(input: {
 
   return {
     htmlBody: legalFooter.htmlBody,
-    subject: `Verify your ${productName} email`,
+    subject: `${productName} e-postanızı doğrulayın`,
     template: "email_verification" as const,
     textBody: legalFooter.textBody,
   };
@@ -143,18 +143,18 @@ function buildChangeEmailConfirmationMessage(input: {
 }) {
   const { productName } = input.branding;
   const textBody = [
-    `Hi ${input.name},`,
+    `Merhaba ${input.name},`,
     "",
-    `Confirm that you want to change your ${productName} sender email to ${input.newEmail}:`,
+    `${productName} gönderici e-postanızın ${input.newEmail} olarak değiştirilmesini onaylayın:`,
     input.url,
     "",
-    "If you didn't request this, you can ignore this email.",
+    "Bu işlemi siz talep etmediyseniz bu e-postayı görmezden gelebilirsiniz.",
   ].join("\n");
   const htmlBody = [
-    `<p>Hi ${escapeHtml(input.name)},</p>`,
-    `<p>Confirm that you want to change your ${escapeHtml(productName)} sender email to ${escapeHtml(input.newEmail)}.</p>`,
-    `<p><a href="${escapeHtml(input.url)}">Confirm this email change</a></p>`,
-    "<p>If you didn't request this, you can ignore this email.</p>",
+    `<p>Merhaba ${escapeHtml(input.name)},</p>`,
+    `<p>${escapeHtml(productName)} gönderici e-postanızın ${escapeHtml(input.newEmail)} olarak değiştirilmesini onaylayın.</p>`,
+    `<p><a href="${escapeHtml(input.url)}">Bu e-posta değişikliğini onaylayın</a></p>`,
+    "<p>Bu işlemi siz talep etmediyseniz bu e-postayı görmezden gelebilirsiniz.</p>",
   ].join("");
   const legalFooter = withUserEmailLegalFooter(
     {
@@ -166,7 +166,7 @@ function buildChangeEmailConfirmationMessage(input: {
 
   return {
     htmlBody: legalFooter.htmlBody,
-    subject: `Confirm your ${productName} email change`,
+    subject: `${productName} e-posta değişikliğinizi onaylayın`,
     template: "change_email_confirmation" as const,
     textBody: legalFooter.textBody,
   };
@@ -179,18 +179,18 @@ function buildPasswordResetMessage(input: {
 }) {
   const { productName } = input.branding;
   const textBody = [
-    `Hi ${input.name},`,
+    `Merhaba ${input.name},`,
     "",
-    `Use the link below to reset your ${productName} password:`,
+    `${productName} şifrenizi sıfırlamak için aşağıdaki bağlantıyı kullanın:`,
     input.url,
     "",
-    "If you didn't request this reset, you can ignore this email.",
+    "Bu sıfırlama işlemini siz talep etmediyseniz bu e-postayı görmezden gelebilirsiniz.",
   ].join("\n");
   const htmlBody = [
-    `<p>Hi ${escapeHtml(input.name)},</p>`,
-    `<p>Use the link below to reset your ${escapeHtml(productName)} password.</p>`,
-    `<p><a href="${escapeHtml(input.url)}">Reset your password</a></p>`,
-    "<p>If you didn't request this reset, you can ignore this email.</p>",
+    `<p>Merhaba ${escapeHtml(input.name)},</p>`,
+    `<p>${escapeHtml(productName)} şifrenizi sıfırlamak için aşağıdaki bağlantıyı kullanın.</p>`,
+    `<p><a href="${escapeHtml(input.url)}">Şifrenizi sıfırlayın</a></p>`,
+    "<p>Bu sıfırlama işlemini siz talep etmediyseniz bu e-postayı görmezden gelebilirsiniz.</p>",
   ].join("");
   const legalFooter = withUserEmailLegalFooter(
     {
@@ -202,7 +202,7 @@ function buildPasswordResetMessage(input: {
 
   return {
     htmlBody: legalFooter.htmlBody,
-    subject: `Reset your ${productName} password`,
+    subject: `${productName} şifrenizi sıfırlayın`,
     template: "password_reset" as const,
     textBody: legalFooter.textBody,
   };
@@ -478,7 +478,7 @@ export function createAppAuth({
         ) {
           throw new APIError("FORBIDDEN", {
             code: "PASSWORD_SIGN_IN_OFF",
-            message: `Password sign-in is turned off here. Continue with ${sso.name} instead.`,
+            message: `Şifre ile giriş devre dışı. Bunun yerine ${sso.name} ile devam edin.`,
           });
         }
 

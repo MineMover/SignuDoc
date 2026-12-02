@@ -13,16 +13,16 @@ type Method = SigningVerificationState["required"][number];
 const METHOD_COPY: Record<Method, { helper: string; label: string }> = {
   access_code: {
     helper: "The sender gave you this code separately, for example by phone.",
-    label: "Access code",
+    label: "Erişim kodu",
   },
   account: {
     helper:
       "This document is signed with your own account here. Enter the password you sign in with.",
-    label: "Password",
+    label: "Parola",
   },
   email_code: {
     helper: "We email a 6-digit code to the address this document was sent to.",
-    label: "Code from your email",
+    label: "E-postanızdaki kod",
   },
 };
 
@@ -76,7 +76,7 @@ export function SignerVerificationScreen({
 
       if (payload?.sent === false) {
         setNotice(
-          `A code was already sent to ${maskedEmail} less than a minute ago, so no new email went out. Use that code, or send a new one when the countdown on the button ends.`,
+          `${maskedEmail} adresine bir dakikadan kısa süre önce zaten bir kod gönderildi, bu yüzden yeni e-posta gönderilmedi. O kodu kullanın veya düğmedeki geri sayım bittiğinde yeni bir kod gönderin.`,
         );
         const seconds = Math.max(1, Math.ceil(payload.retryAfterSeconds ?? 60));
 
@@ -91,7 +91,7 @@ export function SignerVerificationScreen({
           : `A code was sent to ${maskedEmail}.`,
       );
     } catch {
-      setError("The code could not be sent right now.");
+      setError("Kod şu anda gönderilemedi.");
     } finally {
       setIsSending(false);
     }
@@ -125,7 +125,7 @@ export function SignerVerificationScreen({
       // document.
       window.location.reload();
     } catch {
-      setError("The code could not be checked right now.");
+      setError("Kod şu anda kontrol edilemedi.");
     } finally {
       setIsChecking(false);
     }
@@ -149,7 +149,7 @@ export function SignerVerificationScreen({
       setResendAt(null);
       setResendWait(0);
       setNotice(
-        `A code was sent to ${state.maskedEmail}. If it has not arrived, you can send a new one now.`,
+        `${state.maskedEmail} adresine bir kod gönderildi. Ulaşmadıysa şimdi yeni bir kod gönderebilirsiniz.`,
       );
     }
 
@@ -185,21 +185,21 @@ export function SignerVerificationScreen({
             <ShieldCheckIcon className="size-6" strokeWidth={2.2} />
           </span>
           <h1 className="mt-6 text-[clamp(1.625rem,4vw,2rem)] font-extrabold leading-tight tracking-[-0.03em] text-(--fg)">
-            Confirm it&apos;s you
+            Siz olduğunuzu onaylayın
           </h1>
           <p className="mt-3 text-base leading-7 text-(--secondary)">
             {state.senderName} asked for a check before you open &ldquo;
             {state.envelopeTitle}&rdquo;.
             {state.required.length > 1
-              ? ` Step ${String(step)} of ${String(state.required.length)}.`
+              ? `Adım ${String(step)} / ${String(state.required.length)}.`
               : ""}
           </p>
           <form className="mt-8 grid gap-5" onSubmit={handleSubmit}>
             {method === "account" ? (
               <FieldShell
                 autoComplete="username"
-                helper={`The address this document was sent to (${state.maskedEmail}).`}
-                label="Email address"
+                helper={`Bu belgenin gönderildiği adres (${state.maskedEmail}).`}
+                label="E-posta adresi"
                 name="signer-email"
                 onChange={(event) => setEmail(event.target.value)}
                 readOnly={false}
@@ -240,7 +240,7 @@ export function SignerVerificationScreen({
                 loading={isChecking}
                 type="submit"
               >
-                Continue
+                Devam et
               </ShellButton>
               {method === "email_code" ? (
                 <ShellButton
@@ -250,7 +250,7 @@ export function SignerVerificationScreen({
                   variant="secondary"
                 >
                   {!notice
-                    ? "Email me a code"
+                    ? "E-posta ile kod gönder"
                     : resendWait > 0
                       ? `Send a new code in ${String(resendWait)}s`
                       : "Send a new code"}

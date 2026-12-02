@@ -15,7 +15,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "SignuDoc",
   description:
-    "Free e-signature software for small businesses. Upload, send, sign — no enterprise circus required.",
+    "Küçük işletmeler için ücretsiz e-imza yazılımı. Yükleyin, gönderin, imzalayın — kurumsal angaryaya gerek yok.",
   icons: {
     icon: "/icon.svg",
   },
@@ -27,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="tr">
       <body className={`${plusJakartaSans.variable} antialiased`}>
         <TooltipProvider>{children}</TooltipProvider>
       </body>

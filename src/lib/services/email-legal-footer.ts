@@ -94,8 +94,8 @@ export function withUserEmailLegalFooter(
     }
 
     const sentBy = branding.organizationName
-      ? `Sent by ${branding.organizationName} using ${SIGNUDOC_NAME}.`
-      : `Sent using ${SIGNUDOC_NAME}.`;
+      ? `${branding.organizationName} tarafından ${SIGNUDOC_NAME} aracılığıyla gönderilmiştir.`
+      : `${SIGNUDOC_NAME} aracılığıyla gönderilmiştir.`;
 
     textLines.push("", sentBy);
     htmlLines.push(escapeHtml(sentBy));

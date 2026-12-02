@@ -30,8 +30,8 @@ import {
 } from "@/lib/types/domain";
 import { getSignerPalette } from "./signer-palette";
 
-const envelopeSteps = ["Upload", "Signers", "Place fields", "Review"];
-const genericSubmitError = "Something went wrong. Please try again.";
+const envelopeSteps = ["Yükle", "İmzacılar", "Alanları yerleştir", "Gözden geçir"];
+const genericSubmitError = "Bir şeyler yanlış gitti. Lütfen tekrar deneyin.";
 
 type SignersShellProps = {
   envelopeId: string;
@@ -150,13 +150,13 @@ const SIGNER_CHECK_CHOICES: readonly {
   label: string;
   value: SignerCheckChoice;
 }[] = [
-  { label: "No extra check", value: "none" },
+  { label: "Ek kontrol yok", value: "none" },
   {
-    label: "Email them a one-time code when they open the link",
+    label: "Bağlantıyı açtıklarında onlara bir kezlik bir kod gönder",
     value: "email_code",
   },
   {
-    label: "Ask for an access code you give them yourself",
+    label: "Onlara kendiniz verdiğiniz bir erişim kodu isteyin",
     value: "access_code",
   },
 ];
@@ -465,9 +465,9 @@ function SignerCard({
                 className="size-2 rounded-full"
                 style={{ backgroundColor: palette.color }}
               />
-              Signer {order}
-              {signer.role === "approver" && !part11Mode ? " · Approver" : ""}
-              {showStep ? ` · Step ${String(step)}` : ""}
+              İmzacı {order}
+              {signer.role === "approver" && !part11Mode ? " · Onaylayıcı" : ""}
+              {showStep ? ` · Adım ${String(step)}` : ""}
             </span>
             <p className="text-[0.8125rem] leading-5 text-(--secondary)">
               {routeLabel}
@@ -475,7 +475,7 @@ function SignerCard({
             {!part11Mode ? (
               <label className="flex items-center gap-2 text-[0.8125rem] font-semibold text-(--secondary)">
                 <select
-                  aria-label={`Signer ${order} role`}
+                  aria-label={`İmzacı ${order} rolü`}
                   className="field-input min-h-9 py-1"
                   disabled={disabled}
                   onChange={(event: ChangeEvent<HTMLSelectElement>) =>
@@ -485,9 +485,9 @@ function SignerCard({
                   }
                   value={signer.role}
                 >
-                  <option value="signer">Signs the document</option>
+                  <option value="signer">Belgeyi imzalar</option>
                   <option value="approver">
-                    Approves or rejects it (no fields)
+                    Onaylar veya reddeder (alan yok)
                   </option>
                 </select>
               </label>
@@ -503,40 +503,40 @@ function SignerCard({
                   }
                   type="checkbox"
                 />
-                Sign at the same time as Signer {order - 1}
+                İmzalayıcı ile aynı anda imzala {order - 1}
               </label>
             ) : null}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             <button
-              aria-label={`Move signer ${order} earlier`}
+              aria-label={`İmzalayıcı ${order}'ı daha erkene taşı`}
               className="btn-quiet"
               disabled={disabled || !canMoveEarlier}
               onClick={() => onMove("earlier")}
               type="button"
             >
               <ChevronLeftIcon aria-hidden="true" className="-ml-1 size-4" />
-              Earlier
+              Daha erken
             </button>
             <button
-              aria-label={`Move signer ${order} later`}
+              aria-label={`İmzalayıcı ${order}'ı daha sonraya taşı`}
               className="btn-quiet"
               disabled={disabled || !canMoveLater}
               onClick={() => onMove("later")}
               type="button"
             >
-              Later
+              Daha sonra
               <ChevronRightIcon aria-hidden="true" className="-mr-1 size-4" />
             </button>
             <button
-              aria-label={`Remove signer ${order}`}
+              aria-label={`İmzalayıcı ${order}'ı kaldır`}
               className="btn-quiet btn-quiet-danger"
               disabled={disabled || !canRemove}
               onClick={onRemove}
               type="button"
             >
-              Remove
+              Kaldır
             </button>
           </div>
         </div>
@@ -544,11 +544,11 @@ function SignerCard({
         <div className="grid gap-x-4 gap-y-1 md:grid-cols-2">
           <label className="grid auto-rows-min gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Name
+              Ad Soyad
             </span>
             <input
               aria-invalid={nameError ? true : undefined}
-              aria-label={`Signer ${order} name`}
+              aria-label={`İmzalayıcı ${order} adı`}
               className="field-input"
               disabled={disabled}
               onChange={(event: ChangeEvent<HTMLInputElement>) =>
@@ -572,11 +572,11 @@ function SignerCard({
 
           <label className="grid auto-rows-min gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Email
+              E-posta
             </span>
             <input
               aria-invalid={emailError ? true : undefined}
-              aria-label={`Signer ${order} email`}
+              aria-label={`İmzalayıcı ${order} e-postası`}
               className="field-input"
               disabled={disabled}
               onChange={(event: ChangeEvent<HTMLInputElement>) =>
@@ -602,17 +602,14 @@ function SignerCard({
         {part11Mode ? (
           <label className="grid gap-2 rounded-2xl bg-white p-4 text-sm text-(--fg) sm:p-5">
             <span className="font-bold text-(--fg)">
-              What this signature means
+              Bu imzanın anlamı nedir?
             </span>
             <span className="text-[0.8125rem] leading-5 text-(--secondary)">
-              Part 11 mode is on. The meaning is printed beside the signature
-              with the signer&apos;s name and the time. The signer needs an
-              account here with a confirmed email address, and an administrator
-              must have confirmed who they are.
+              Part 11 modu açık. İmza anlamı, imzalayan kişinin adı ve saatle birlikte imzanın yanına yazdırılır. İmzalayan kişinin burada onaylanmış bir e-posta adresine sahip bir hesabı olması gerekir ve bir yönetici kimliğini doğrulamış olmalıdır.
             </span>
             <select
               aria-invalid={!signer.signatureMeaning ? true : undefined}
-              aria-label={`Signer ${order} signature meaning`}
+              aria-label={`İmzalayıcı ${order} imza anlamı`}
               className="field-input"
               disabled={disabled}
               onChange={(event: ChangeEvent<HTMLSelectElement>) =>
@@ -626,7 +623,7 @@ function SignerCard({
               }
               value={signer.signatureMeaning ?? ""}
             >
-              <option value="">Choose a meaning</option>
+              <option value="">Bir anlam seçin</option>
               {signatureMeanings.map((meaning) => (
                 <option key={meaning} value={meaning}>
                   {SIGNATURE_MEANING_DETAILS[meaning].label}
@@ -642,14 +639,13 @@ function SignerCard({
         ) : null}
 
         <fieldset className="grid gap-3 rounded-2xl bg-white p-4 text-sm text-(--fg) sm:p-5">
-          <legend className="sr-only">Extra check before signing</legend>
+          <legend className="sr-only">İmzalamadan önce ek kontrol</legend>
           <p className="font-bold text-(--fg)">
-            Extra check before signing{" "}
-            <span className="font-normal text-(--secondary)">(optional)</span>
+            İmzalamadan önce ek kontrol{" "}
+            <span className="font-normal text-(--secondary)">(isteğe bağlı)</span>
           </p>
           <p className="text-[0.8125rem] leading-5 text-(--secondary)">
-            By default anyone holding the emailed link can sign. Pick a check
-            when the signer&apos;s identity matters.
+            Varsayılan olarak, e-posta ile gönderilen bağlantıya sahip olan herkes imzalayabilir. İmzalayanın kimliği önemli olduğunda bir doğrulama yöntemi seçin.
           </p>
           {checkChoice === "both" ? (
             <p className="text-[0.8125rem] leading-5 text-(--secondary)">
@@ -661,7 +657,7 @@ function SignerCard({
             {SIGNER_CHECK_CHOICES.map((choice) => (
               <label className="flex items-start gap-3" key={choice.value}>
                 <input
-                  aria-label={`Signer ${order} check: ${choice.label}`}
+                  aria-label={`İmzalayan ${order} doğrulaması: ${choice.label}`}
                   checked={checkChoice === choice.value}
                   className="mt-0.5 size-4.5 shrink-0 cursor-pointer accent-(--accent)"
                   disabled={disabled}
@@ -677,14 +673,14 @@ function SignerCard({
           {signer.wantsAccessCode ? (
             <label className="grid gap-2">
               <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                Access code you will give them yourself, for example by phone
+                Örneğin telefon aracılığıyla kendinizin ileteceği erişim kodu
                 {keepsSavedCode
-                  ? " (a code is set; type a new one to change it)"
+                  ? " (bir kod belirlendi; değiştirmek için yeni bir tane yazın)"
                   : ""}
               </span>
               <input
                 aria-invalid={accessCodeError ? true : undefined}
-                aria-label={`Signer ${order} access code`}
+                aria-label={`İmzalayan ${order} erişim kodu`}
                 autoComplete="off"
                 className="field-input"
                 disabled={disabled}
@@ -693,7 +689,7 @@ function SignerCard({
                   onChecksChange({ accessCode: event.target.value })
                 }
                 placeholder={
-                  keepsSavedCode ? "••••••" : "At least 4 characters"
+                  keepsSavedCode ? "••••••" : "En az 4 karakter"
                 }
                 type="text"
                 value={signer.accessCode}
@@ -739,26 +735,26 @@ function CopyRecipientCard({
     <li className="well p-4 sm:p-5">
       <div className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-3">
-          <span className="pill pill-neutral">Copy {position}</span>
+          <span className="pill pill-neutral">Kopyala {position}</span>
           <button
-            aria-label={`Remove copy recipient ${position}`}
+            aria-label={`${position}. kopya alıcıyı kaldır`}
             className="btn-quiet btn-quiet-danger"
             disabled={disabled}
             onClick={onRemove}
             type="button"
           >
-            Remove
+            Kaldır
           </button>
         </div>
 
         <div className="grid gap-x-4 gap-y-1 md:grid-cols-2">
           <label className="grid auto-rows-min gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Name
+              Ad Soyad
             </span>
             <input
               aria-invalid={nameError ? true : undefined}
-              aria-label={`Copy recipient ${position} name`}
+              aria-label={`${position}. kopya alıcının adı`}
               className="field-input"
               disabled={disabled}
               onBlur={() => onBlur("name")}
@@ -782,11 +778,11 @@ function CopyRecipientCard({
 
           <label className="grid auto-rows-min gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Email
+              E-posta
             </span>
             <input
               aria-invalid={emailError ? true : undefined}
-              aria-label={`Copy recipient ${position} email`}
+              aria-label={`${position}. kopya alıcının e-postası`}
               className="field-input"
               disabled={disabled}
               onBlur={() => onBlur("email")}
@@ -855,8 +851,8 @@ export function SignersShell({
     }
 
     return places.length === 1
-      ? `Signer ${places[0]}`
-      : `Signers ${places.slice(0, -1).join(", ")} and ${places[places.length - 1]}`;
+      ? `İmzalayan ${places[0]}`
+      : `İmzalayanlar ${places.slice(0, -1).join(", ")} ve ${places[places.length - 1]}`;
   }
   const canAddCopyRecipient =
     copyRecipients.length < MAX_COPY_RECIPIENTS_PER_ENVELOPE;
@@ -1075,17 +1071,17 @@ export function SignersShell({
     return (
       <div className="space-y-5">
         <PageHeader
-          description="Step 2 of 4 - Add signers"
-          title="New envelope"
+          description="Adım 2/4 - İmzalayanları ekleyin"
+          title="Yeni zarf"
         />
         <StepIndicator current={2} steps={envelopeSteps} />
         <StatusPanel
           action={{
             href: `/envelopes/${envelopeId}/signers`,
-            label: "Retry",
+            label: "Yeniden dene",
           }}
-          description="We couldn't load this draft's signer list. Try again and confirm the upload step completed successfully."
-          title="Couldn't load signer setup"
+          description="Bu taslağın imzalayan listesi yüklenemedi. Lütfen tekrar deneyin ve yükleme adımının başarıyla tamamlandığını onaylayın."
+          title="İmzalayan ayarları yüklenemedi"
           tone="error"
         />
       </div>
@@ -1095,8 +1091,8 @@ export function SignersShell({
   return (
     <div className="space-y-5">
       <PageHeader
-        description="Step 2 of 4 - Add signers"
-        title="New envelope"
+        description="Adım 2/4 - İmzalayanları ekleyin"
+        title="Yeni zarf"
       />
 
       <StepIndicator current={2} steps={envelopeSteps} />
@@ -1109,13 +1105,13 @@ export function SignersShell({
         <div className="space-y-5">
           <div className="space-y-1">
             <h2 className="text-lg font-extrabold text-(--fg)">
-              Signers will receive the document in this order.
+              İmzalayanlar belgeyi bu sırayla alacaklar.
             </h2>
             <p className="text-sm leading-6 text-(--secondary)">
-              Up to {maxSigners} signers per document.{" "}
+              En fazla {maxSigners} imzalayan belge başına.{" "}
               {part11Mode
-                ? "In Part 11 mode each signer signs after the one before."
-                : "Signers who sign at the same time are invited together, and the next signer is invited once they have all signed."}
+                ? "Part 11 modunda her imzalayan önceki imzalayanın ardından imzalar."
+                : "Aynı anda imzalayan imzalayanlar birlikte davet edilir ve hepsi imzaladıktan sonra bir sonraki imzalayan davet edilir."}
             </p>
           </div>
 
@@ -1189,11 +1185,11 @@ export function SignersShell({
               onClick={handleAddSigner}
               type="button"
             >
-              + Add another signer
+              + Başka bir imzalayan ekle
             </button>
             {!canAddSigner ? (
               <p className="text-[0.8125rem] font-semibold text-(--tertiary)">
-                Maximum reached
+                Maksimuma ulaşıldı
               </p>
             ) : null}
           </div>
@@ -1201,14 +1197,13 @@ export function SignersShell({
           <div className="space-y-3 pt-3">
             <div className="space-y-1">
               <h2 className="text-lg font-extrabold text-(--fg)">
-                Send a copy to{" "}
+                Bir kopya gönder{" "}
                 <span className="text-sm font-normal text-(--secondary)">
-                  (optional)
+                  (isteğe bağlı)
                 </span>
               </h2>
               <p className="text-sm leading-6 text-(--secondary)">
-                These people do not sign. They receive the finished document and
-                its certificate once everyone has signed.
+                Bu kişiler imzalamaz. Herkes imzaladıktan sonra bitmiş belgeyi ve sertifikasını alırlar.
               </p>
             </div>
 
@@ -1258,11 +1253,11 @@ export function SignersShell({
                 onClick={handleAddCopyRecipient}
                 type="button"
               >
-                + Add a copy recipient
+                + Bir kopya alıcı ekle
               </button>
               {!canAddCopyRecipient ? (
                 <p className="text-[0.8125rem] font-semibold text-(--tertiary)">
-                  Maximum reached
+                  Maksimuma ulaşıldı
                 </p>
               ) : null}
             </div>
@@ -1273,14 +1268,14 @@ export function SignersShell({
                 so Back goes to this draft's own page, where it can be
                 continued or deleted, not to a blank upload form. */}
             <ShellButton href={`/envelopes/${envelopeId}`} variant="secondary">
-              ← Back
+              ← Geri
             </ShellButton>
             <ShellButton
               disabled={!canContinue}
               loading={isSubmitting}
               onClick={handleContinue}
             >
-              Next →
+              Sonraki →
             </ShellButton>
           </div>
         </div>

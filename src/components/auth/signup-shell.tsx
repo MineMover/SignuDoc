@@ -18,11 +18,11 @@ import {
 } from "@/lib/password-messages";
 import { signUpSchema } from "@/lib/schemas/auth";
 
-const defaultSuccessMessage = "Check your email to verify your sender account.";
+const defaultSuccessMessage = "Gönderen hesabınızı doğrulamak için e-postanızı kontrol edin.";
 // With no email provider connected, the verification email cannot be sent.
 // Logging in sends it again, so that works once email is set up.
 const SIGNUP_EMAIL_NOT_CONNECTED_MESSAGE =
-  "Your account is created, but this site can't send email yet, so the email that verifies your address couldn't be sent. Ask an administrator to finish email setup in Settings, Organization. Once it's set up, log in and the verification email will be sent.";
+  "Hesabınız oluşturuldu, ancak bu site henüz e-posta gönderemiyor, bu nedenle adresinizi doğrulayan e-posta gönderilemedi. Bir yöneticiden Ayarlar, Kuruluş bölümünde e-posta kurulumunu tamamlamasını isteyin. Kurulum tamamlandıktan sonra giriş yapın; doğrulama e-postası gönderilecektir.";
 
 type AuthErrorLike = {
   code?: string;
@@ -123,9 +123,9 @@ function SignupFormCard({
     <section className="panel w-full max-w-[460px] p-8 sm:p-10">
       <div className="space-y-7">
         <div className="space-y-2">
-          <p className="section-eyebrow">Create account</p>
+          <p className="section-eyebrow">Hesap oluştur</p>
           <h1 className="text-[clamp(1.875rem,4.5vw,2.375rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">
-            Create your account
+            Hesabınızı oluşturun
           </h1>
           {signupRule ? (
             <p className="pt-1 text-sm leading-6 text-muted-foreground">
@@ -156,7 +156,7 @@ function SignupFormCard({
 
         {sso && passwordSignIn ? (
           <p className="text-center text-xs font-semibold uppercase tracking-[0.12em] text-(--secondary)">
-            or
+            veya
           </p>
         ) : null}
 
@@ -166,10 +166,10 @@ function SignupFormCard({
               autoComplete="name"
               disabled={formLocked}
               error={errors.fullName}
-              label="Full name"
+              label="Ad soyad"
               name="signup-full-name"
               onChange={onFullNameChange}
-              placeholder="Jane Smith"
+              placeholder="Ayşe Yılmaz"
               readOnly={formLocked}
               value={values.fullName}
             />
@@ -177,10 +177,10 @@ function SignupFormCard({
               autoComplete="email"
               disabled={formLocked}
               error={errors.email}
-              label="Email"
+              label="E-posta"
               name="signup-email"
               onChange={onEmailChange}
-              placeholder="jane@acmecorp.com"
+              placeholder="ayse@acmecorp.com"
               readOnly={formLocked}
               type="email"
               value={values.email}
@@ -190,10 +190,10 @@ function SignupFormCard({
               disabled={formLocked}
               error={errors.password}
               helper="Must be at least 15 characters"
-              label="Password"
+              label="Parola"
               name="signup-password"
               onChange={onPasswordChange}
-              placeholder="Enter a password"
+              placeholder="Bir parola girin"
               readOnly={formLocked}
               type="password"
               value={values.password}
@@ -202,7 +202,7 @@ function SignupFormCard({
             {showSuccess ? (
               <div className="flex flex-col gap-3">
                 <ShellButton className="w-full" href="/login" variant="primary">
-                  Go to log in
+                  Girişe git
                 </ShellButton>
                 {onResendVerification ? (
                   <ShellButton
@@ -214,8 +214,8 @@ function SignupFormCard({
                     variant="secondary"
                   >
                     {isResendingVerification
-                      ? "Sending..."
-                      : "Resend verification email"}
+                      ? "Gönderiliyor..."
+                      : "Doğrulama e-postasını yeniden gönder"}
                   </ShellButton>
                 ) : null}
               </div>
@@ -227,19 +227,19 @@ function SignupFormCard({
                 type="submit"
                 variant="primary"
               >
-                {isSubmitting ? "Creating account..." : "Sign up"}
+                {isSubmitting ? "Hesap oluşturuluyor..." : "Kaydol"}
               </ShellButton>
             )}
           </form>
         ) : null}
 
         <div className="border-t border-(--border) pt-5 text-sm text-(--secondary)">
-          Already have an account?{" "}
+          Zaten hesabınız var mı?{" "}
           <Link
             className="font-bold text-(--accent-ink) underline-offset-4 hover:underline"
             href="/login"
           >
-            Log in
+            Giriş yap
           </Link>
         </div>
       </div>
@@ -273,18 +273,16 @@ function SignupClosedCard() {
     <section className="panel w-full max-w-[460px] p-8 sm:p-10">
       <div className="space-y-7">
         <div className="space-y-2">
-          <p className="section-eyebrow">Create account</p>
+          <p className="section-eyebrow">Hesap oluştur</p>
           <h1 className="text-[clamp(1.875rem,4.5vw,2.375rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">
-            Sign-up is closed
+            Kayıt kapalı
           </h1>
           <p className="pt-1 text-sm leading-6 text-muted-foreground">
-            New accounts are not being accepted on this site. If you were sent a
-            document to sign, use the link in that email. You do not need an
-            account.
+            Bu sitede yeni hesap kabul edilmiyor. İmzalamanız için size bir belge gönderildiyse, o e-postadaki bağlantıyı kullanın. Bir hesaba ihtiyacınız yok.
           </p>
         </div>
         <ShellButton className="w-full" href="/login" variant="primary">
-          Go to log in
+          Girişe git
         </ShellButton>
       </div>
     </section>
@@ -357,7 +355,7 @@ function LiveSignupShell({
         return;
       }
 
-      setSuccessMessage("Verification email sent. Check your inbox.");
+      setSuccessMessage("Doğrulama e-postası gönderildi. Gelen kutunuzu kontrol edin.");
     } catch {
       setBannerMessage("We couldn't resend the verification email.");
     } finally {

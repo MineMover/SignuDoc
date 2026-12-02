@@ -14,8 +14,8 @@ import { resolveSignerPrivacyPage } from "@/lib/signer-privacy";
 import { isHostedMode } from "@/lib/utils/env";
 
 export const metadata: Metadata = {
-  description: "How your information is used when you sign a document here.",
-  title: "Privacy notice for signers",
+  description: "Burada bir belge imzaladığınızda bilgilerinizin nasıl kullanıldığına ilişkin açıklama.",
+  title: "İmzacılar için gizlilik bildirimi",
 };
 
 async function loadSignerPrivacySettings(): Promise<ResolvedSettings> {
@@ -53,18 +53,17 @@ export default async function SignerPrivacyPage() {
     <PublicDocumentShell
       description={notice.description}
       lastUpdated="2026-11-13"
-      title="Privacy notice for signers"
+      title="İmzacılar için gizlilik bildirimi"
     >
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Who is responsible
+          Sorumlu olan taraf
         </h2>
         <p>
-          {notice.organizationSubject} is responsible for your information (the
-          &ldquo;controller&rdquo;).{" "}
+          {notice.organizationSubject} bilgilerinizden sorumludur (&ldquo;veri sorumlusu&rdquo;).{" "}
           {notice.contact ? (
             <>
-              Contact them at{" "}
+              Kendileriyle şu adresten iletişime geçebilirsiniz:{" "}
               <a className="underline" href={notice.contact.href}>
                 {notice.contact.address}
               </a>
@@ -78,57 +77,51 @@ export default async function SignerPrivacyPage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          What is collected
+          Hangi veriler toplanır
         </h2>
         <ul className="list-disc space-y-2 pl-6">
-          <li>Your name and email address, given by the sender.</li>
+          <li>Gönderici tarafından sağlanan adınız ve e-posta adresiniz.</li>
           <li>
-            What you enter: your signature or initials (typed or drawn), dates,
-            text and checkboxes, or your reason for declining.
+            Girdiğiniz bilgiler: imzanız veya parafınız (yazılı veya çizili), tarihler,
+ metinler ve onay kutuları veya reddetme nedeniniz.
           </li>
           <li>
-            Evidence of signing: when you opened, agreed and signed, your IP
-            address, your browser&apos;s description of itself, and the checks
-            you passed (such as an emailed code).
+            İmza kanıtları: belgenizi ne zaman açtığınız, kabul ettiğiniz ve imzaladığınız, IP
+ adresiniz, tarayıcı bilgileri ve geçtiğiniz doğrulamalar (örneğin e-postayla gelen kod).
           </li>
-          <li>Records of the emails sent to you about the document.</li>
+          <li>Belge ile ilgili olarak size gönderilen e-postaların kayıtları.</li>
         </ul>
       </section>
 
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Why, and on what basis
+          Neden ve hangi hukuki dayanakla
         </h2>
         <p>
-          To let you review and sign the document, to deliver copies, and to
-          keep evidence of who signed what and when. The basis is taking steps
-          for or performing a contract you are part of (GDPR Article 6(1)(b)),
-          the organization&apos;s legitimate interest in being able to prove the
-          agreement (Article 6(1)(f)), and any legal duty to keep records
-          (Article 6(1)(c)).
+          Belgeyi inceleyip imzalamanıza olanak tanımak, kopyaları iletmek ve kimin, neyi, ne zaman imzaladığına dair kanıt tutmak amacıyla. Hukuki dayanağı; taraf olduğunuz bir sözleşmenin ifası veya kurulması için gereken adımların atılması (GDPR Madde 6(1)(b)), kuruluşun anlaşmayı kanıtlama konusundaki meşru menfaati (Madde 6(1)(f)) ve kayıt tutma yönündeki yasal yükümlülüklerdir (Madde 6(1)(c)).
         </p>
       </section>
 
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Who else handles it
+          Verilerinizi başka kimler işler
         </h2>
         <p>{notice.processors}</p>
       </section>
 
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          How long it is kept
+          Ne kadar süre saklanır
         </h2>
         <p>
-          {notice.retention} Unsent drafts are deleted after{" "}
-          {String(STALE_DRAFT_RETENTION_DAYS)} days without changes.
+          {notice.retention} Gönderilmemiş taslaklar, {" "}
+          {String(STALE_DRAFT_RETENTION_DAYS)} gün boyunca değişiklik yapılmadığında silinir.
         </p>
       </section>
 
       <section className="space-y-3">
         <h2 className="text-xl font-extrabold tracking-[-0.02em] text-(--fg)">
-          Your rights
+          Haklarınız
         </h2>
         <p>{notice.rights}</p>
       </section>

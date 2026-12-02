@@ -10,7 +10,7 @@ import {
 
 // Sign-in security and the install's own audit trail. Administrators only.
 
-const GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again.";
+const GENERIC_ERROR_MESSAGE = "Bir şeyler ters gitti. Lütfen tekrar deneyin.";
 
 type AuditResponse = {
   chain?:
@@ -203,7 +203,7 @@ const downloadedFileLabels: Record<string, string> = {
 
 function describeMinutes(minutes: number): string {
   return minutes < 60
-    ? `${String(minutes)} minutes`
+    ? `${String(minutes)} dakika`
     : minutes === 60
       ? "1 hour"
       : `${String(minutes / 60)} hours`;
@@ -214,7 +214,7 @@ function describeHours(hours: number): string {
     ? hours === 24
       ? "1 day"
       : `${String(hours / 24)} days`
-    : `${String(hours)} hours`;
+    : `${String(hours)} saat`;
 }
 
 export function SecurityPanel({
@@ -341,16 +341,10 @@ export function SecurityPanel({
     <div className="space-y-5 border-t border-(--border) pt-8" id="security">
       <div className="space-y-2">
         <h3 className="text-lg font-extrabold tracking-[-0.02em] text-(--fg)">
-          Sign-in security
+          Giriş güvenliği
         </h3>
         <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          Two-step sign-in asks for a code from an authenticator app (such as
-          1Password, Google Authenticator or Microsoft Authenticator) after the
-          password. When you require it, anyone with a password who has not set
-          it up is asked to do so the next time they open the app, and can do
-          nothing else until they have. Accounts that only use single sign-on
-          are managed by their identity provider instead. Ten wrong passwords
-          for one email address stop sign-in for it for 15 minutes either way.
+          İki aşamalı giriş, şifreden sonra bir kimlik doğrulama uygulamasından (1Password, Google Authenticator veya Microsoft Authenticator gibi) kod ister. Bu özellik zorunlu kılındığında, şifreye sahip olan ancak kurulum yapmamış herkes uygulamayı bir sonraki açışında bunu yapmaya yönlendirilir ve kurulum tamamlanana kadar başka hiçbir işlem gerçekleştiremez. Yalnızca tek oturum açma (SSO) kullanan hesaplar ise bunun yerine kendi kimlik sağlayıcıları tarafından yönetilir. Her iki durumda da, bir e-posta adresi için üst üste girilen on yanlış şifre, girişi 15 dakika boyunca engeller.
         </p>
       </div>
 
@@ -364,7 +358,7 @@ export function SecurityPanel({
         <span
           className={`pill ${requireTwoFactor ? "pill-success" : "pill-neutral"}`}
         >
-          {requireTwoFactor ? "Required for everyone" : "Optional"}
+          {requireTwoFactor ? "Herkes için zorunlu" : "İsteğe Bağlı"}
         </span>
         <button
           className={
@@ -383,16 +377,14 @@ export function SecurityPanel({
       </div>
 
       <div className="space-y-3">
-        <h4 className="text-[0.9375rem] font-bold text-(--fg)">Sessions</h4>
+        <h4 className="text-[0.9375rem] font-bold text-(--fg)">Oturumlar</h4>
         <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
-          How long someone stays signed in. A change applies to everyone who is
-          signed in now, from their next click. Anyone can also sign out
-          everywhere from their own Settings.
+          Birinin oturum açık kalma süresi. Bir değişiklik, şu anda oturum açmış herkese, bir sonraki tıklamasından itibaren uygulanır. Herkes kendi Ayarlarından her yerden çıkış yapabilir.
         </p>
         <div className="grid max-w-xl gap-4 sm:grid-cols-2">
           <label className="grid gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Sign out after no use for
+              Kullanılmadıktan sonra çıkış yap
             </span>
             <select
               className="field-input"
@@ -409,7 +401,7 @@ export function SecurityPanel({
               }}
               value={limits.sessionIdleMinutes ?? ""}
             >
-              <option value="">Never</option>
+              <option value="">Asla</option>
               {SESSION_IDLE_CHOICES.map((minutes) => (
                 <option key={minutes} value={minutes}>
                   {describeMinutes(minutes)}
@@ -419,7 +411,7 @@ export function SecurityPanel({
           </label>
           <label className="grid gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Sign out at the latest after
+              En geç şu süreden sonra çıkış yap
             </span>
             <select
               className="field-input"
@@ -436,7 +428,7 @@ export function SecurityPanel({
               }}
               value={limits.sessionMaxHours ?? ""}
             >
-              <option value="">7 days (the default)</option>
+              <option value="">7 gün (varsayılan)</option>
               {SESSION_MAX_HOURS_CHOICES.filter((hours) => hours !== 168).map(
                 (hours) => (
                   <option key={hours} value={hours}>
@@ -454,7 +446,7 @@ export function SecurityPanel({
             onClick={() => void saveLimits()}
             type="button"
           >
-            {isSaving ? "Saving..." : "Save session limits"}
+            {isSaving ? "Saving..." : "Oturum sınırlarını kaydet"}
           </button>
           {limitsMessage ? (
             <span className="text-sm text-(--secondary)" role="status">
@@ -467,7 +459,7 @@ export function SecurityPanel({
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h4 className="text-[0.9375rem] font-bold text-(--fg)">
-            Site audit trail
+            Site denetim kaydı
           </h4>
           <div className="flex flex-wrap gap-2">
             <button
@@ -475,10 +467,10 @@ export function SecurityPanel({
               onClick={() => setAuditRevision((value) => value + 1)}
               type="button"
             >
-              Refresh
+              Yenile
             </button>
             <a className="btn-quiet" href="/api/admin/audit?format=csv">
-              Download as CSV
+              CSV olarak indir
             </a>
           </div>
         </div>
@@ -501,16 +493,16 @@ export function SecurityPanel({
             role="status"
           >
             {audit.chain.ok
-              ? `Hash chain intact across ${String(audit.chain.events)} events.`
+              ? `${String(audit.chain.events)} olay boyunca hash zinciri bozulmamıştır.`
               : `The hash chain is broken at event ${String(audit.chain.brokenAtSequence)}: a row was changed or removed.`}
           </p>
         ) : null}
 
         {audit?.events ? (
           audit.events.length === 0 ? (
-            <p className="text-sm text-(--secondary)">Nothing recorded yet.</p>
+            <p className="text-sm text-(--secondary)">Henüz hiçbir şey kaydedilmedi.</p>
           ) : (
-            <ul aria-label="Site audit trail" className="space-y-2">
+            <ul aria-label="Site denetim kaydı" className="space-y-2">
               {audit.events.map((event) => (
                 <li className="well p-3 text-sm" key={event.id}>
                   <p className="font-semibold text-(--fg)">

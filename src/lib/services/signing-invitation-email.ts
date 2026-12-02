@@ -27,7 +27,7 @@ export function buildDeadlineLine(
   expiresAt: number | null | undefined,
 ): string | null {
   return typeof expiresAt === "number"
-    ? `This request expires on ${formatDeadline(expiresAt)}.`
+    ? `${formatDeadline(expiresAt)} tarihinde süresi dolar.`
     : null;
 }
 
@@ -37,16 +37,16 @@ export function describeRequestedAction(
 ) {
   return role === "approver"
     ? {
-        accountLine: "approve",
-        linkText: "Review and approve or reject the document",
-        noun: "approval",
-        verb: "approve",
+        accountLine: "onaylamak",
+        linkText: "Belgeyi inceleyin ve onaylayın veya reddedin",
+        noun: "onayınızı",
+        verb: "onaylayın",
       }
     : {
-        accountLine: "sign",
-        linkText: "Review and sign the document",
-        noun: "signature",
-        verb: "sign",
+        accountLine: "imzalamak",
+        linkText: "Belgeyi inceleyin ve imzalayın",
+        noun: "imzanızı",
+        verb: "imzalayın",
       };
 }
 
@@ -60,8 +60,8 @@ export function buildAccountLine(
   part11 = false,
 ): string {
   return part11
-    ? `You will be asked for the email address and password of your own ${productName} account to ${accountLine}.`
-    : `You do not need a ${productName} account to ${accountLine}.`;
+    ? `Belgeyi ${accountLine} için kendi ${productName} hesabınızın e-posta adresi ve parolası istenecektir.`
+    : `Belgeyi ${accountLine} için bir ${productName} hesabına ihtiyacınız yoktur.`;
 }
 
 export function buildSigningInvitationEmail(
@@ -69,7 +69,7 @@ export function buildSigningInvitationEmail(
 ): TransactionalEmailMessage {
   const { productName } = input.branding;
   const action = describeRequestedAction(input.role);
-  const subject = `${input.senderName} requested your ${action.noun} on "${input.envelopeTitle}"`;
+  const subject = `${input.senderName}, "${input.envelopeTitle}" belgesi için ${action.noun} istedi`;
   const deadlineLine = buildDeadlineLine(input.expiresAt);
   const accountLine = buildAccountLine(
     productName,
@@ -77,24 +77,24 @@ export function buildSigningInvitationEmail(
     input.part11,
   );
   const textBody = [
-    `Hi ${input.signerName},`,
+    `Merhaba ${input.signerName},`,
     "",
-    `${input.senderName} sent you "${input.envelopeTitle}" through ${productName}.`,
+    `${input.senderName}, ${productName} aracılığıyla size "${input.envelopeTitle}" belgesini gönderdi.`,
     "",
-    `${action.linkText} here:`,
+    `${action.linkText}:`,
     input.signingUrl,
     ...(deadlineLine ? ["", deadlineLine] : []),
     "",
     accountLine,
-    "If you receive a newer invitation or reminder link, use the newest one.",
+    "Daha yeni bir davet veya hatırlatma bağlantısı alırsanız en güncel olanı kullanın.",
   ].join("\n");
   const htmlBody = [
-    `<p>Hi ${escapeHtml(input.signerName)},</p>`,
-    `<p>${escapeHtml(input.senderName)} sent you &ldquo;${escapeHtml(input.envelopeTitle)}&rdquo; through ${escapeHtml(productName)}.</p>`,
+    `<p>Merhaba ${escapeHtml(input.signerName)},</p>`,
+    `<p>${escapeHtml(input.senderName)}, ${escapeHtml(productName)} aracılığıyla size &ldquo;${escapeHtml(input.envelopeTitle)}&rdquo; belgesini gönderdi.</p>`,
     `<p><a href="${escapeHtml(input.signingUrl)}">${escapeHtml(action.linkText)}</a></p>`,
     deadlineLine ? `<p>${escapeHtml(deadlineLine)}</p>` : "",
     `<p>${escapeHtml(accountLine)}</p>`,
-    "<p>If you receive a newer invitation or reminder link, use the newest one.</p>",
+    "<p>Daha yeni bir davet veya hatırlatma bağlantısı alırsanız en güncel olanı kullanın.</p>",
   ].join("");
   const legalFooter = withUserEmailLegalFooter(
     {

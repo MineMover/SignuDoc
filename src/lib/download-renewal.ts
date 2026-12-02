@@ -25,26 +25,26 @@ export async function sendFreshDownloadLinks(
   return renewRecipientDownloadLinks(token, {
     database,
     async sendLinks({ envelope, evidenceUrl, signedUrl, signer }) {
-      const subject = `New download links for "${envelope.title}"`;
+      const subject = `"${envelope.title}" için yeni indirme bağlantıları`;
       const textBody = [
-        `Hi ${signer.name},`,
+        `Merhaba ${signer.name},`,
         "",
-        `Here are new download links for "${envelope.title}" in ${branding.productName}. They work for ${String(TTL_DAYS)} days.`,
+        `${branding.productName} üzerindeki "${envelope.title}" belgesi için yeni indirme bağlantıları aşağıdadır. Bu bağlantılar ${String(TTL_DAYS)} gün boyunca geçerlidir.`,
         "",
         ...(signedUrl ? [`Signed PDF: ${signedUrl}`] : []),
-        `Certificate: ${evidenceUrl}`,
+        `Sertifika: ${evidenceUrl}`,
         "",
-        "Download and keep the files: they are your copy of the record.",
+        "Dosyaları indirip saklayın: bunlar kayıtların sizin kopyanızdır.",
       ].join("\n");
       const htmlBody = [
-        `<p>Hi ${escapeHtml(signer.name)},</p>`,
-        `<p>Here are new download links for &ldquo;${escapeHtml(envelope.title)}&rdquo; in ${escapeHtml(branding.productName)}. They work for ${String(TTL_DAYS)} days.</p>`,
+        `<p>Merhaba ${escapeHtml(signer.name)},</p>`,
+        `<p>${escapeHtml(branding.productName)} üzerindeki &ldquo;${escapeHtml(envelope.title)}&rdquo; belgesi için yeni indirme bağlantıları aşağıdadır. Bu bağlantılar ${String(TTL_DAYS)} gün boyunca geçerlidir.</p>`,
         "<p>",
         signedUrl
-          ? `<a href="${escapeHtml(signedUrl)}">Download signed PDF</a><br />`
+          ? `<a href="${escapeHtml(signedUrl)}">İmzalı PDF'i indir</a><br />`
           : "",
-        `<a href="${escapeHtml(evidenceUrl)}">Download certificate</a></p>`,
-        "<p>Download and keep the files: they are your copy of the record.</p>",
+        `<a href="${escapeHtml(evidenceUrl)}">Sertifikayı indir</a></p>`,
+        "<p>Dosyaları indirip saklayın: bunlar kayıtların sizin kopyanızdır.</p>",
       ].join("");
       const body = withUserEmailLegalFooter({ htmlBody, textBody }, branding);
       const delivery = await emailService.send({

@@ -53,7 +53,7 @@ type BulkSendShellProps = {
   template?: UseTemplateData;
 };
 
-const genericError = "Something went wrong. Please try again.";
+const genericError = "Bir şeyler ters gitti. Lütfen tekrar deneyin.";
 
 function statusPill(status: BulkSendRowResult["status"]) {
   if (status === "sent" || status === "ok") {
@@ -69,18 +69,18 @@ function statusPill(status: BulkSendRowResult["status"]) {
 
 function statusLabel(status: BulkSendRowResult["status"]) {
   if (status === "ok") {
-    return "Ready";
+    return "Hazır";
   }
 
   if (status === "sent") {
-    return "Sent";
+    return "Gönderildi";
   }
 
   if (status === "failed") {
-    return "Failed";
+    return "Başarısız";
   }
 
-  return "Skipped";
+  return "Atlandı";
 }
 
 function downloadResults(
@@ -105,7 +105,7 @@ function newBulkSendBatchKey(): string {
 
 function csvColumnHelp(roleNames: readonly string[]): string {
   if (roleNames.length === 1) {
-    return "For this template the header is name,email. You can add a title column. Each row becomes its own envelope.";
+    return "Bu şablon için başlıklar name,email şeklindedir. Bir unvan sütunu ekleyebilirsiniz. Her satır ayrı bir zarf oluşturur.";
   }
 
   return `For this template name the columns after each signer: ${roleNames
@@ -153,14 +153,14 @@ export function BulkSendShell({
   if (!template) {
     return (
       <div className="space-y-5">
-        <PageHeader title="Send to many" />
+        <PageHeader title="Toplu Gönder" />
         <StatusPanel
-          action={{ href: "/templates", label: "Back to templates" }}
+          action={{ href: "/templates", label: "Şablonlara Geri Dön" }}
           description={
             errorMessage ??
             "We couldn't load this template. Try again in a moment."
           }
-          title="This template can't be used"
+          title="Bu şablon kullanılamaz"
           tone="error"
         />
       </div>
@@ -313,34 +313,34 @@ export function BulkSendShell({
     <div className="space-y-5">
       <PageHeader
         description={`${template.name} · ${template.pageCountLabel} · ${template.fieldCountLabel}`}
-        title="Send to many"
+        title="Toplu Gönder"
       />
 
       {results ? (
         <section className="panel space-y-5 p-5 sm:p-8" data-animate="enter">
           <div className="space-y-1">
-            <h2 className="text-lg font-extrabold text-(--fg)">Results</h2>
+            <h2 className="text-lg font-extrabold text-(--fg)">Sonuçlar</h2>
             <p className="text-sm leading-6 text-(--secondary)">
-              {results.summary.sent} sent
+              {results.summary.sent} gönderildi
               {results.summary.skipped > 0
-                ? ` · ${String(results.summary.skipped)} skipped`
+                ? ` · ${String(results.summary.skipped)} atlandı`
                 : ""}
               {results.summary.failed > 0
-                ? ` · ${String(results.summary.failed)} failed`
+                ? ` · ${String(results.summary.failed)} başarısız oldu`
                 : ""}
-              . Each sent envelope is independent.
+              . Gönderilen her zarf bağımsızdır.
             </p>
           </div>
           <RowTable result={results} roleNames={roleNames} />
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
             <ShellButton href="/dashboard" variant="secondary">
-              Go to documents
+              Belgelere git
             </ShellButton>
             <ShellButton
               onClick={() => downloadResults(results, roleNames, current.name)}
               variant="secondary"
             >
-              Download results CSV
+              Sonuçları CSV olarak indir
             </ShellButton>
             <ShellButton
               onClick={() => {
@@ -353,7 +353,7 @@ export function BulkSendShell({
                 setActionError(null);
               }}
             >
-              Send another batch
+              Başka bir lote gönder
             </ShellButton>
           </div>
         </section>
@@ -369,21 +369,20 @@ export function BulkSendShell({
         >
           <div className="space-y-2">
             <h2 className="text-lg font-extrabold text-(--fg)">
-              Who should sign?
+              Kim imzalamalı?
             </h2>
             <p className="text-sm leading-6 text-(--secondary)">
-              Upload a CSV or paste it below. {csvColumnHelp(roleNames)} A batch
-              can send at most {String(maxRows)} envelopes. Nothing is created
-              until you confirm.
+              Bir CSV dosyası yükleyin veya aşağıya yapıştırın. {csvColumnHelp(roleNames)} Bir lote
+              en fazla {String(maxRows)} zarf gönderebilir. Onaylamadan önce hiçbir şey oluşturulmaz.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <label className="btn-quiet cursor-pointer">
-              Upload a CSV
+              CSV dosyası yükle
               <input
                 accept=".csv,text/csv,text/plain"
-                aria-label="Upload a CSV"
+                aria-label="CSV dosyası yükle"
                 className="sr-only"
                 onChange={(event) => {
                   void handleFile(event);
@@ -401,7 +400,7 @@ export function BulkSendShell({
               }}
               type="button"
             >
-              Use the example
+              Örneği kullan
             </button>
           </div>
 
@@ -410,7 +409,7 @@ export function BulkSendShell({
               CSV
             </span>
             <textarea
-              aria-label="People who should sign"
+              aria-label="İmzalaması gereken kişiler"
               className="field-input min-h-40 font-mono text-[0.8125rem] leading-6"
               onChange={(event) => {
                 setCsv(event.target.value);
@@ -426,7 +425,7 @@ export function BulkSendShell({
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="grid gap-1.5">
                 <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                  Signing deadline
+                  İmza son tarihi
                 </span>
                 <select
                   className="field-input"
@@ -437,7 +436,7 @@ export function BulkSendShell({
                 >
                   {ENVELOPE_DEADLINE_DAY_OPTIONS.map((days) => (
                     <option key={days} value={days}>
-                      {days} days
+                      {days} gün
                     </option>
                   ))}
                 </select>
@@ -474,26 +473,26 @@ export function BulkSendShell({
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="grid gap-1.5">
                 <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                  Copy recipient name
+                  Kopya alıcı adı
                 </span>
                 <input
                   className="field-input"
                   maxLength={120}
                   onChange={(event) => setCopyName(event.target.value)}
-                  placeholder="Optional"
+                  placeholder="İsteğe bağlı"
                   type="text"
                   value={copyName}
                 />
               </label>
               <label className="grid gap-1.5">
                 <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                  Copy recipient email
+                  Alıcı e-postasını kopyala
                 </span>
                 <input
                   className="field-input"
                   maxLength={320}
                   onChange={(event) => setCopyEmail(event.target.value)}
-                  placeholder="Optional"
+                  placeholder="İsteğe bağlı"
                   type="email"
                   value={copyEmail}
                 />
@@ -512,12 +511,12 @@ export function BulkSendShell({
                   setRequireEmailCode(checked === true)
                 }
               />
-              Email a one-time code when each signer opens the link
+              Her imzalayan bağlantıyı açtığında tek kullanımlık bir kod gönder
             </label>
             {part11Mode ? (
               <label className="grid max-w-md gap-1.5">
                 <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                  What each signature means
+                  Her imzanın ne anlama geldiği
                 </span>
                 <select
                   className="field-input"
@@ -528,7 +527,7 @@ export function BulkSendShell({
                   }
                   value={signatureMeaning}
                 >
-                  <option value="">Choose one</option>
+                  <option value="">Birini seçin</option>
                   {signatureMeanings.map((meaning) => (
                     <option key={meaning} value={meaning}>
                       {SIGNATURE_MEANING_DETAILS[meaning].label}
@@ -536,9 +535,7 @@ export function BulkSendShell({
                   ))}
                 </select>
                 <span className="text-sm leading-6 text-(--secondary)">
-                  Part 11 mode only lets people sign with a verified account
-                  whose identity an administrator has confirmed. Rows that do
-                  not meet that are skipped, with the reason.
+                  Bölüm 11 modu, yalnızca kimliği bir yönetici tarafından onaylanmış doğrulanmış hesaba sahip kişilerin imzalamasına izin verir. Bu şartı karşılamayan satırlar, nedeni belirtilerek atlanır.
                 </span>
               </label>
             ) : null}
@@ -553,12 +550,11 @@ export function BulkSendShell({
           {preview ? (
             <div className="space-y-3">
               <p className="text-sm leading-6 text-(--secondary)">
-                {readyCount} {readyCount === 1 ? "envelope" : "envelopes"} can
-                be sent
+                {readyCount} {readyCount === 1 ? "envelope" : "envelopes"} gönderilebilir
                 {preview.summary.skipped > 0
-                  ? ` · ${String(preview.summary.skipped)} skipped`
+                  ? ` · ${String(preview.summary.skipped)} atlandı`
                   : ""}
-                . Check the table before confirming.
+                . Onaylamadan önce tabloyu kontrol edin.
               </p>
               <RowTable result={preview} roleNames={roleNames} />
             </div>
@@ -566,7 +562,7 @@ export function BulkSendShell({
 
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
             <ShellButton href="/templates" variant="secondary">
-              Cancel
+              İptal
             </ShellButton>
             <ShellButton
               disabled={csv.trim().length === 0 || Boolean(copyError)}
@@ -574,7 +570,7 @@ export function BulkSendShell({
               type="submit"
               variant="secondary"
             >
-              {isChecking ? "Checking..." : "Check this list"}
+              {isChecking ? "Checking..." : "Bu listeyi kontrol edin"}
             </ShellButton>
             <ShellButton
               disabled={
@@ -587,7 +583,7 @@ export function BulkSendShell({
             >
               {readyCount > 0
                 ? `Send ${String(readyCount)} ${readyCount === 1 ? "envelope" : "envelopes"}`
-                : "Send envelopes"}
+                : "Zarfları gönder"}
             </ShellButton>
           </div>
         </form>
@@ -625,19 +621,19 @@ function RowTable({
     <div className="overflow-x-auto">
       <table className="w-full min-w-[40rem] border-separate border-spacing-y-2 text-left text-sm">
         <caption className="sr-only">
-          {result.summary.sent > 0 ? "Bulk send results" : "Bulk send preview"}
+          {result.summary.sent > 0 ? "Toplu gönderim sonuçları" : "Toplu gönderim önizlemesi"}
         </caption>
         <thead>
           <tr className="text-[0.8125rem] text-(--secondary)">
-            <th className="px-3 py-1 font-semibold">Row</th>
-            <th className="px-3 py-1 font-semibold">Status</th>
+            <th className="px-3 py-1 font-semibold">Satır</th>
+            <th className="px-3 py-1 font-semibold">Durum</th>
             {roleNames.map((name) => (
               <th className="px-3 py-1 font-semibold" key={name}>
                 {name}
               </th>
             ))}
-            <th className="px-3 py-1 font-semibold">Title</th>
-            <th className="px-3 py-1 font-semibold">Notes</th>
+            <th className="px-3 py-1 font-semibold">Başlık</th>
+            <th className="px-3 py-1 font-semibold">Notlar</th>
           </tr>
         </thead>
         <tbody>
@@ -668,7 +664,7 @@ function RowTable({
                     className="font-semibold text-(--accent-ink) underline-offset-4 hover:underline"
                     href={row.envelopePath}
                   >
-                    Open envelope
+                    Zarfı aç
                   </Link>
                 ) : null}
                 {row.reason ? (
@@ -714,17 +710,16 @@ function SendManyDialog({
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Send these envelopes?</DialogTitle>
+            <DialogTitle>Bu zarflar gönderilsin mi?</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-3 text-sm leading-6 text-(--secondary)">
                 <p>
-                  &quot;{templateName}&quot; will be sent as {readyCount}{" "}
+                  &quot;{templateName}&quot; şu şekilde gönderilecek {readyCount}{" "}
                   {readyCount === 1 ? "envelope" : "envelopes"}
                   {skippedCount > 0
                     ? `, and ${String(skippedCount)} ${skippedCount === 1 ? "row" : "rows"} will be skipped`
                     : ""}
-                  . Each envelope is sent on its own, so one failure does not
-                  take the others with it.
+                  . Her zarf ayrı ayrı gönderilir, bu nedenle bir başarısızlık diğerlerini etkilemez.
                 </p>
               </div>
             </DialogDescription>
@@ -742,16 +737,14 @@ function SendManyDialog({
                 }
               />
               <span className="text-sm leading-6 text-(--secondary)">
-                By sending, you confirm these documents are ordinary business
-                agreements and not a will, court order, legally required
-                consumer disclosure, or other{" "}
+                Göndererek, bu belgelerin sıradan iş anlaşmaları olduğunu ve vasiyet, mahkeme kararı, yasal olarak gereken tüketici açıklaması veya diğer{" "}
                 <a
                   className="font-semibold text-(--accent-ink) underline decoration-[rgb(var(--accent-rgb)/0.35)] underline-offset-4"
                   href={PERMITTED_USE_PATH}
                   rel="noreferrer"
                   target="_blank"
                 >
-                  document that cannot be signed electronically
+                  elektronik olarak imzalanamayan belge olmadığını onaylarsınız
                 </a>
                 .
               </span>
@@ -770,14 +763,14 @@ function SendManyDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              İptal
             </ShellButton>
             <ShellButton
               disabled={!isPermittedUseConfirmed}
               loading={isSending}
               onClick={onConfirm}
             >
-              {isSending ? "Sending..." : "Send now"}
+              {isSending ? "Sending..." : "Şimdi Gönder"}
             </ShellButton>
           </div>
         </div>

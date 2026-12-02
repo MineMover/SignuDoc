@@ -1686,7 +1686,7 @@ function describeSigningOrderProblem(
   fieldsBySigner: ReadonlyMap<string, readonly FieldRecord[]>,
 ): string | null {
   if (!signers.some((signer) => signer.role !== "approver")) {
-    return "Add at least one signer. Approvers approve or reject, so someone else has to sign.";
+    return "En az bir imzacı ekleyin. Onaylayıcılar onaylar veya reddeder, bu yüzden başka birinin imzalaması gerekir.";
   }
 
   const approverWithFields = signers.find(
@@ -1696,7 +1696,7 @@ function describeSigningOrderProblem(
   );
 
   if (approverWithFields) {
-    return `${approverWithFields.name} is an approver, and approvers have no fields. Remove their fields, or make them a signer.`;
+    return `${approverWithFields.name} bir onaylayıcıdır ve onaylayıcıların hiçbir alanı yoktur. Alanlarını kaldırın veya onları imzacı yapın.`;
   }
 
   const missingSignatureSigner = getMissingSignatureSigner(
@@ -1705,7 +1705,7 @@ function describeSigningOrderProblem(
   );
 
   return missingSignatureSigner
-    ? `Every signer must have at least one Signature field before sending. ${missingSignatureSigner.name} is missing one.`
+    ? `Her imzacı göndermeden önce en az bir İmza alanı olmalıdır. ${missingSignatureSigner.name} eksik.`
     : null;
 }
 
@@ -1719,19 +1719,19 @@ function buildVoidNotificationEmail(input: {
   /** The signer had already signed, so the document they signed won't be completed. */
   signerSigned?: boolean;
 }) {
-  const subject = `"${input.envelopeTitle}" was voided by ${input.senderName}`;
+  const subject = `"${input.envelopeTitle}" ${input.senderName} tarafından geçersiz kılınmıştır`;
   const outcome = input.signerSigned
-    ? "The signing process has been canceled, so the document you signed will not be completed. No further action is needed."
-    : "The signing process has been canceled. No further action is needed.";
+    ? "İmzalama süreci iptal edildi, bu nedenle imzaladığınız belge tamamlanmayacaktır. Daha fazla işlem gerekmez."
+    : "İmzalama süreci iptal edildi. Daha fazla işlem gerekmez.";
   const textBody = [
-    `Hi ${input.signerName},`,
+    `Merhaba ${input.signerName},`,
     "",
-    `${input.senderName} voided "${input.envelopeTitle}" in ${input.branding.productName}.`,
+    `${input.senderName} ${input.branding.productName} içinde "${input.envelopeTitle}" belgesini geçersiz kıldı.`,
     outcome,
   ].join("\n");
   const htmlBody = [
-    `<p>Hi ${escapeHtml(input.signerName)},</p>`,
-    `<p>${escapeHtml(input.senderName)} voided &ldquo;${escapeHtml(input.envelopeTitle)}&rdquo; in ${escapeHtml(input.branding.productName)}.</p>`,
+    `<p>Merhaba ${escapeHtml(input.signerName)},</p>`,
+    `<p>${escapeHtml(input.senderName)} ${escapeHtml(input.branding.productName)} içinde &ldquo;${escapeHtml(input.envelopeTitle)}&rdquo; belgesini geçersiz kıldı.</p>`,
     `<p>${escapeHtml(outcome)}</p>`,
   ].join("");
   const legalFooter = withUserEmailLegalFooter(

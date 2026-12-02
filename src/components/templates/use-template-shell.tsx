@@ -29,7 +29,7 @@ type PersonErrors = {
   name?: string;
 };
 
-const genericError = "Something went wrong. Please try again.";
+const genericError = "Bir şeyler yanlış gitti. Lütfen tekrar deneyin.";
 
 function findErrors(people: readonly Person[]): PersonErrors[] {
   const emailCounts = new Map<string, number>();
@@ -79,14 +79,14 @@ export function UseTemplateShell({
   if (!template) {
     return (
       <div className="space-y-5">
-        <PageHeader title="Use a template" />
+        <PageHeader title="Bir şablon kullan" />
         <StatusPanel
-          action={{ href: "/templates", label: "Back to templates" }}
+          action={{ href: "/templates", label: "Şablonlara geri dön" }}
           description={
             errorMessage ??
             "We couldn't load this template. Try again in a moment."
           }
-          title="This template can't be used"
+          title="Bu şablon kullanılamaz"
           tone="error"
         />
       </div>
@@ -95,7 +95,7 @@ export function UseTemplateShell({
 
   const errors = findErrors(people);
   const titleError =
-    title.trim().length === 0 ? "Give the envelope a title" : undefined;
+    title.trim().length === 0 ? "Keseye bir başlık verin" : undefined;
   const canSubmit =
     !titleError && errors.every((error) => !error.name && !error.email);
 
@@ -148,7 +148,7 @@ export function UseTemplateShell({
     <div className="space-y-5">
       <PageHeader
         description={`${template.name} · ${template.pageCountLabel} · ${template.fieldCountLabel}`}
-        title="Use a template"
+        title="Bir şablon kullan"
       />
 
       <form
@@ -160,7 +160,7 @@ export function UseTemplateShell({
       >
         <label className="grid max-w-xl gap-1.5">
           <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-            Envelope title
+            Keseye başlık
           </span>
           <input
             aria-invalid={showErrors && titleError ? true : undefined}
@@ -187,11 +187,10 @@ export function UseTemplateShell({
         <div className="space-y-3">
           <div className="space-y-1">
             <h2 className="text-lg font-extrabold text-(--fg)">
-              Who is signing this time?
+              Bu sefer kim imzalıyor?
             </h2>
             <p className="text-sm leading-6 text-(--secondary)">
-              They receive the document in this order. The fields are already
-              placed for each of them.
+              Belgeyi bu sırayla alırlar. Alanlar zaten her biri için yerleştirilmiştir.
             </p>
           </div>
 
@@ -222,24 +221,24 @@ export function UseTemplateShell({
                   role.step !== undefined &&
                   template.roles[index - 1]?.step === role.step ? (
                     <p className="mt-2 text-[0.8125rem] leading-5 text-(--secondary)">
-                      Signs at the same time as{" "}
+                      Aynı anda imzalar{" "}
                       {template.roles[index - 1]?.name}.
                     </p>
                   ) : null}
                   {role.kind === "approver" ? (
                     <p className="mt-2 text-[0.8125rem] leading-5 text-(--secondary)">
-                      Approves or rejects the document, with no fields.
+                      Alanlar olmadan belgeyi onaylar veya reddeder.
                     </p>
                   ) : null}
 
                   <div className="mt-3 grid gap-x-4 gap-y-3 md:grid-cols-2">
                     <label className="grid auto-rows-min gap-1.5">
                       <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                        Name
+                        İsim
                       </span>
                       <input
                         aria-invalid={nameError ? true : undefined}
-                        aria-label={`${role.name} name`}
+                        aria-label={`${role.name} isim`}
                         className="field-input"
                         disabled={isSubmitting}
                         maxLength={120}
@@ -262,11 +261,11 @@ export function UseTemplateShell({
 
                     <label className="grid auto-rows-min gap-1.5">
                       <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-                        Email
+                        E-posta
                       </span>
                       <input
                         aria-invalid={emailError ? true : undefined}
-                        aria-label={`${role.name} email`}
+                        aria-label={`${role.name} e-posta`}
                         className="field-input"
                         disabled={isSubmitting}
                         maxLength={320}
@@ -294,9 +293,7 @@ export function UseTemplateShell({
         </div>
 
         <p className="text-sm leading-6 text-(--secondary)">
-          Nothing is sent yet. You will see the review step next, where you can
-          still change the fields, add people who get a copy, or add an extra
-          check before signing.
+          Henüz hiçbir şey gönderilmedi. Sonraki adımda inceleme aşamasını göreceksiniz, burada alanları değiştirebilir, kopya alan kişiler ekleyebilir veya imzadan önce ekstra bir kontrol ekleyebilirsiniz.
         </p>
 
         {submitError ? (
@@ -311,10 +308,10 @@ export function UseTemplateShell({
             href="/templates"
             variant="secondary"
           >
-            Cancel
+            İptal
           </ShellButton>
           <ShellButton loading={isSubmitting} type="submit">
-            {isSubmitting ? "Creating..." : "Create draft"}
+            {isSubmitting ? "Creating..." : "Taslak oluştur"}
           </ShellButton>
         </div>
       </form>

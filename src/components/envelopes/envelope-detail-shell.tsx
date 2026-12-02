@@ -197,13 +197,13 @@ export function EnvelopeDetailShell({
   if (initialState === "error") {
     return (
       <StatusPanel
-        description="Couldn't load this envelope. Please try again."
+        description="Bu zarf yüklenemedi. Lütfen tekrar deneyin."
         footer={
           <ShellButton onClick={handleRetry} variant="secondary">
-            Retry
+            Tekrar dene
           </ShellButton>
         }
-        title="Couldn't load this envelope"
+        title="Bu zarf yüklenemedi"
         tone="error"
       />
     );
@@ -212,10 +212,10 @@ export function EnvelopeDetailShell({
   if (initialState === "not-found") {
     return (
       <StatusPanel
-        action={{ href: "/dashboard", label: "Back to documents" }}
-        description="We couldn't find this envelope, or you no longer have access to it."
-        eyebrow="Unavailable"
-        title="This envelope is unavailable"
+        action={{ href: "/dashboard", label: "Belgelere geri dön" }}
+        description="Bu zarfı bulamadık veya artık buna erişiminiz yok."
+        eyebrow="Kullanılamaz"
+        title="Bu zarf kullanılamaz"
         tone="error"
       />
     );
@@ -224,13 +224,13 @@ export function EnvelopeDetailShell({
   if (!record) {
     return (
       <StatusPanel
-        description="Couldn't load this envelope. Please try again."
+        description="Bu zarf yüklenemedi. Lütfen tekrar deneyin."
         footer={
           <ShellButton onClick={handleRetry} variant="secondary">
-            Retry
+            Tekrar dene
           </ShellButton>
         }
-        title="Couldn't load this envelope"
+        title="Bu zarf yüklenemedi"
         tone="error"
       />
     );
@@ -590,7 +590,7 @@ export function EnvelopeDetailShell({
           }
         >
           {isOwnEnvelope
-            ? "← Documents"
+            ? "← Belgeler"
             : ownerListView === "team"
               ? "← Team envelopes"
               : "← All envelopes"}
@@ -600,7 +600,7 @@ export function EnvelopeDetailShell({
           <div className="flex min-w-0 items-center gap-5">
             {documentUrl ? (
               <a
-                aria-label={`View ${activeRecord.title} (opens in a new tab)`}
+                aria-label={`${activeRecord.title} belgesini görüntüle (yeni sekmede açılır)`}
                 className="hidden h-28 shrink-0 items-center justify-center rounded-2xl bg-(--surface) px-4 py-3 outline-none transition hover:bg-(--surface-strong) focus-visible:ring-3 focus-visible:ring-ring/50 sm:flex"
                 href={documentUrl}
                 rel="noopener noreferrer"
@@ -637,15 +637,15 @@ export function EnvelopeDetailShell({
                       : statusPillClasses[activeRecord.status]
                   }`}
                 >
-                  {isExpired ? "Expired" : statusLabelMap[activeRecord.status]}
+                  {isExpired ? "Süresi doldu" : statusLabelMap[activeRecord.status]}
                 </span>
                 <p className="text-sm text-(--secondary)">
-                  Created{" "}
+                  Oluşturuldu{" "}
                   <LocalTime format="date" timestamp={activeRecord.createdAt} />
                 </p>
                 {ownerLabel ? (
                   <p className="text-sm text-(--secondary)">
-                    Sent by {ownerLabel}
+                    Gönderen {ownerLabel}
                   </p>
                 ) : null}
                 {record.signatureTypeLabel ? (
@@ -665,7 +665,7 @@ export function EnvelopeDetailShell({
                   className="size-[1.125rem]"
                   strokeWidth={2.2}
                 />
-                View document
+                Belgeyi görüntüle
               </ShellButton>
             ) : null}
 
@@ -675,10 +675,10 @@ export function EnvelopeDetailShell({
                   onClick={() => setActiveModal("delete-draft")}
                   variant="secondary"
                 >
-                  Delete draft
+                  Taslağı sil
                 </ShellButton>
                 <ShellButton href={`/envelopes/${envelopeId}/prepare`}>
-                  Continue editing
+                  Düzenlemeye devam et
                 </ShellButton>
               </>
             ) : null}
@@ -689,7 +689,7 @@ export function EnvelopeDetailShell({
                   onClick={() => setActiveModal("void-envelope")}
                   variant="secondary"
                 >
-                  Void envelope
+                  Zarfı iptal et
                 </ShellButton>
                 <ShellButton
                   disabled={!activeSigner || reminderLimited}
@@ -707,7 +707,7 @@ export function EnvelopeDetailShell({
                   onClick={() => handleDownload("evidence")}
                   variant="secondary"
                 >
-                  Download certificate
+                  Sertifikayı indir
                 </ShellButton>
                 <ShellButton onClick={() => handleDownload("signed")}>
                   <DownloadIcon
@@ -715,7 +715,7 @@ export function EnvelopeDetailShell({
                     className="size-[1.125rem]"
                     strokeWidth={2.2}
                   />
-                  Download signed PDF
+                  İmzalı PDF'i indir
                 </ShellButton>
               </>
             ) : null}
@@ -726,7 +726,7 @@ export function EnvelopeDetailShell({
                 onClick={() => handleDownload("evidence")}
                 variant="secondary"
               >
-                Download certificate
+                Sertifikayı indir
               </ShellButton>
             ) : null}
 
@@ -740,7 +740,7 @@ export function EnvelopeDetailShell({
                     }}
                     variant="secondary"
                   >
-                    Copy to new draft
+                    Yeni taslağa kopyala
                   </ShellButton>
                 ) : null}
                 <ShellButton
@@ -753,7 +753,7 @@ export function EnvelopeDetailShell({
                   }
                   variant="secondary"
                 >
-                  Export audit trail
+                  Denetim izini dışa aktar
                 </ShellButton>
               </>
             ) : null}
@@ -766,7 +766,7 @@ export function EnvelopeDetailShell({
                 }}
                 variant="secondary"
               >
-                Cancel deletion
+                Silme işlemini iptal et
               </ShellButton>
             ) : null}
 
@@ -782,7 +782,7 @@ export function EnvelopeDetailShell({
                 }}
                 variant="secondary"
               >
-                Delete envelope
+                Zarfı sil
               </ShellButton>
             ) : null}
           </div>
@@ -794,7 +794,7 @@ export function EnvelopeDetailShell({
             role="status"
           >
             <p className="font-semibold">
-              Scheduled to be deleted on{" "}
+              Şu tarihte silinmesi planlandı:{" "}
               <LocalTime
                 format="date"
                 timestamp={scheduledDeletion.deleteAfter}
@@ -802,12 +802,12 @@ export function EnvelopeDetailShell({
             </p>
             <p className="text-(--secondary)">
               {canDeleteFinished
-                ? `${scheduledDeletion.requestedByEmail} asked for it. Any administrator can cancel until then.`
-                : `An administrator (${scheduledDeletion.requestedByEmail}) asked for it. Download ${describeFilesToKeep(record.status)} before then if you need to keep ${keepPronoun(record.status)}.`}
+                ? `${scheduledDeletion.requestedByEmail} bunu talep etti. Herhangi bir yönetici o zamana kadar işlemi iptal edebilir.`
+                : `Bir yönetici (${scheduledDeletion.requestedByEmail}) bunu talep etti. Eğer ${keepPronoun(record.status)} saklamak istiyorsanız, lütfen o tarihten önce ${describeFilesToKeep(record.status)} indirin.`}
             </p>
             {scheduledDeletion.reason ? (
               <p className="text-(--secondary)">
-                Reason: {scheduledDeletion.reason}
+                Sebep: {scheduledDeletion.reason}
               </p>
             ) : null}
           </div>
@@ -841,7 +841,7 @@ export function EnvelopeDetailShell({
                 }}
                 type="button"
               >
-                {isExpired ? "Set a new deadline" : "Change deadline"}
+                {isExpired ? "Yeni bir son tarih belirle" : "Son tarihi değiştir"}
               </button>
             ) : null}
           </div>
@@ -874,12 +874,12 @@ export function EnvelopeDetailShell({
             }`}
             role="status"
           >
-            <p>Saved as the template &ldquo;{savedTemplateName}&rdquo;.</p>
+            <p>Şablon olarak kaydedildi: &ldquo;{savedTemplateName}&rdquo;.</p>
             <Link
               className="shrink-0 underline underline-offset-4"
               href="/templates"
             >
-              View templates
+              Şablonları görüntüle
             </Link>
           </div>
         ) : isOwnEnvelope && activeRecord.signers.length > 0 ? (
@@ -889,8 +889,7 @@ export function EnvelopeDetailShell({
             }`}
           >
             <p className="text-sm leading-6 text-(--secondary)">
-              Send this kind of document often? Keep its fields and signing
-              order as a template.
+              Bu tür belgeleri sıkça mı gönderiyorsunuz? Alanlarını ve imzalama sırasını şablon olarak kaydedin.
             </p>
             <button
               className="btn-quiet shrink-0"
@@ -900,7 +899,7 @@ export function EnvelopeDetailShell({
               }}
               type="button"
             >
-              Save as template
+              Şablon olarak kaydet
             </button>
           </div>
         ) : null}
@@ -919,9 +918,9 @@ export function EnvelopeDetailShell({
       >
         <article className="panel p-5 sm:p-7">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-extrabold text-(--fg)">Signers</h2>
+            <h2 className="text-lg font-extrabold text-(--fg)">İmzalayanlar</h2>
             <span className="pill pill-neutral">
-              {activeRecord.signers.length} total
+              {activeRecord.signers.length} toplam
             </span>
           </div>
 
@@ -969,7 +968,7 @@ export function EnvelopeDetailShell({
                             />
                             {signer.role === "approver" &&
                             signer.status === "signed"
-                              ? "Approved"
+                              ? "Onaylandı"
                               : signer.role === "approver" &&
                                   signer.status === "declined"
                                 ? "Rejected"
@@ -1008,7 +1007,7 @@ export function EnvelopeDetailShell({
                                 className="size-3.5"
                                 strokeWidth={2.4}
                               />
-                              Change
+                              Değiştir
                             </button>
                           ) : null}
                         </div>
@@ -1027,7 +1026,7 @@ export function EnvelopeDetailShell({
           {record.copyRecipients && record.copyRecipients.length > 0 ? (
             <div className="mt-6">
               <h3 className="text-[0.9375rem] font-extrabold text-(--fg)">
-                Receives a copy
+                Kopya alır
               </h3>
               <p className="mt-1 text-sm leading-6 text-(--secondary)">
                 {describeCopyRecipientDelivery(activeRecord.status)}
@@ -1050,9 +1049,9 @@ export function EnvelopeDetailShell({
 
         <article className="panel p-5 sm:p-7">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-extrabold text-(--fg)">Timeline</h2>
+            <h2 className="text-lg font-extrabold text-(--fg)">Zaman çizelgesi</h2>
             <span className="pill pill-neutral">
-              {activeRecord.timeline.length} events
+              {activeRecord.timeline.length} etkinlikler
             </span>
           </div>
 
@@ -1080,7 +1079,7 @@ export function EnvelopeDetailShell({
                     event.description
                   ) : (
                     <>
-                      Deadline set to <LocalTime timestamp={event.deadlineAt} />
+                      Son teslim tarihi olarak ayarlandı <LocalTime timestamp={event.deadlineAt} />
                     </>
                   )}
                 </p>
@@ -1155,7 +1154,7 @@ export function EnvelopeDetailShell({
 
       {activeModal === "delete-draft" ? (
         <ConfirmationDialog
-          confirmLabel="Delete draft"
+          confirmLabel="Taslağı sil"
           description={[
             "This draft has not been sent yet.",
             "Deleting it will permanently remove the draft and its placed fields.",
@@ -1164,14 +1163,14 @@ export function EnvelopeDetailShell({
           onCancel={() => setActiveModal(null)}
           onConfirm={handleConfirmDeleteDraft}
           processing={isDeletingDraft}
-          title="Delete this draft?"
+          title="Bu taslak silinsin mi?"
         />
       ) : null}
 
       {activeModal === "delete-finished" ? (
         <ConfirmationDialog
           confirmDisabled={record.part11 && deleteReason.trim().length === 0}
-          confirmLabel="Schedule deletion"
+          confirmLabel="Silme işlemini planla"
           description={[
             `The envelope, ${record.status === "completed" ? "its signed PDF, its certificate" : "its certificate"} and its audit trail will be deleted for good in 14 days. Download links already sent to signers will stop working then.`,
             ...(isOwnEnvelope
@@ -1185,11 +1184,11 @@ export function EnvelopeDetailShell({
           onCancel={() => setActiveModal(null)}
           onConfirm={handleConfirmDeleteFinished}
           processing={isDeletingFinished}
-          title="Schedule this envelope for deletion?"
+          title="Bu konsolu silme için planlamak istiyor musunuz?"
         >
           <label className="grid gap-2 text-sm">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              {record.part11 ? "Reason (required)" : "Reason (optional)"}
+              {record.part11 ? "Sebep (zorunlu)" : "Sebep (isteğe bağlı)"}
             </span>
             <Textarea
               disabled={isDeletingFinished}
@@ -1207,7 +1206,7 @@ export function EnvelopeDetailShell({
 
       {activeModal === "cancel-deletion" ? (
         <ConfirmationDialog
-          confirmLabel="Cancel deletion"
+          confirmLabel="Silme işlemini iptal et"
           description={[
             "The envelope stays as it is and will not be deleted.",
             ...(isOwnEnvelope
@@ -1220,13 +1219,13 @@ export function EnvelopeDetailShell({
           onCancel={() => setActiveModal(null)}
           onConfirm={handleConfirmCancelDeletion}
           processing={isCancellingDeletion}
-          title="Cancel this deletion?"
+          title="Bu silmeyi iptal etmek ister misiniz?"
         />
       ) : null}
 
       {activeModal === "void-envelope" ? (
         <ConfirmationDialog
-          confirmLabel="Void envelope"
+          confirmLabel="Zarfı iptal et"
           description={[
             "This will cancel the signing process.",
             "Signers who were sent the envelope, including those who already signed, will be told it was voided.",
@@ -1237,11 +1236,11 @@ export function EnvelopeDetailShell({
           onCancel={() => setActiveModal(null)}
           onConfirm={handleConfirmVoidEnvelope}
           processing={isVoidingEnvelope}
-          title="Void this envelope?"
+          title="Bu kapşonu geçersiz kılın mı?"
         >
           <label className="grid gap-2 text-sm">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              {record.part11 ? "Reason (required)" : "Reason (optional)"}
+              {record.part11 ? "Sebep (zorunlu)" : "Sebep (isteğe bağlı)"}
             </span>
             <Textarea
               disabled={isVoidingEnvelope}
@@ -1285,19 +1284,16 @@ function CopyDraftDialog({
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Copy to a new draft</DialogTitle>
+            <DialogTitle>Yeni bir taslak olarak kopyala</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
                 <p>
-                  This starts a new draft with the same document, the same
-                  people and the same fields. Nothing that was filled in is
-                  copied.
+                  Bu, aynı belge, aynı kişiler ve aynı alanlarla yeni bir taslak başlatır. Doldurulan hiçbir şey kopyalanmaz.
                 </p>
                 <p>
-                  Access codes are not copied: they are stored hashed, so they
-                  cannot be brought across. You can set new ones before sending.
+                  Erişim kodları kopyalanmaz: hashlenmiş olarak depolanır, bu yüzden taşınamazlar. Göndermeden önce yeni kodlar ayarlayabilirsiniz.
                 </p>
-                <p>Nobody is emailed, and this envelope is left as it is.</p>
+                <p>Kimse e-posta alır ve bu kapşon olduğu gibi bırakılır.</p>
               </div>
             </DialogDescription>
           </DialogHeader>
@@ -1314,10 +1310,10 @@ function CopyDraftDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              İptal
             </ShellButton>
             <ShellButton loading={processing} onClick={onConfirm}>
-              {processing ? "Copying..." : "Copy to new draft"}
+              {processing ? "Copying..." : "Yeni taslağa kopyala"}
             </ShellButton>
           </div>
         </div>
@@ -1358,7 +1354,7 @@ function DeadlineDialog({
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
             <DialogTitle>
-              {expired ? "Set a new deadline" : "Change the deadline"}
+              {expired ? "Yeni bir son tarih belirle" : "Son tarihi değiştir"}
             </DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
@@ -1369,7 +1365,7 @@ function DeadlineDialog({
 
           <label className="grid gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Signing deadline
+              İmzalama son tarihi
             </span>
             <select
               autoFocus
@@ -1380,7 +1376,7 @@ function DeadlineDialog({
             >
               {ENVELOPE_DEADLINE_DAY_OPTIONS.map((option) => (
                 <option key={option} value={option}>
-                  {option} days from now
+                  {option} bugünden itibaren gün
                 </option>
               ))}
             </select>
@@ -1398,10 +1394,10 @@ function DeadlineDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              İptal
             </ShellButton>
             <ShellButton loading={processing} onClick={() => onConfirm(days)}>
-              {processing ? "Saving..." : "Save deadline"}
+              {processing ? "Saving..." : "Son tarihi kaydet"}
             </ShellButton>
           </div>
         </div>
@@ -1498,7 +1494,7 @@ function RemindersDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              İptal
             </ShellButton>
             <ShellButton
               loading={processing}
@@ -1545,13 +1541,11 @@ function CorrectSignerDialog({
       <DialogContent className="max-w-md sm:p-8" showCloseButton={false}>
         <div className="space-y-4">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Correct this signer</DialogTitle>
+            <DialogTitle>Bu imzacıyı düzelt</DialogTitle>
             <DialogDescription asChild>
               <div className="space-y-2 text-sm leading-6 text-(--secondary)">
                 <p>
-                  The signing link already sent to this person will stop
-                  working. If it is their turn, a new invitation goes to the
-                  corrected address.
+                  Bu kişiye daha önce gönderilen imzalama bağlantısı çalışmayı durduracaktır. Sıra onlardaysa, düzeltilen adrese yeni bir davetiye gönderilir.
                 </p>
               </div>
             </DialogDescription>
@@ -1559,7 +1553,7 @@ function CorrectSignerDialog({
 
           <label className="grid gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Name
+              Ad Soyad
             </span>
             <input
               autoFocus
@@ -1572,7 +1566,7 @@ function CorrectSignerDialog({
 
           <label className="grid gap-1.5">
             <span className="text-[0.8125rem] font-semibold text-(--secondary)">
-              Email
+              E-posta
             </span>
             <input
               className="field-input"
@@ -1595,13 +1589,13 @@ function CorrectSignerDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              İptal
             </ShellButton>
             <ShellButton
               loading={processing}
               onClick={() => onConfirm({ email: nextEmail, name: nextName })}
             >
-              {processing ? "Saving..." : "Save"}
+              {processing ? "Saving..." : "Kaydet"}
             </ShellButton>
           </div>
         </div>
@@ -1669,7 +1663,7 @@ function ConfirmationDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              İptal
             </ShellButton>
             <ShellButton
               disabled={confirmDisabled}

@@ -32,7 +32,7 @@ import {
 } from "@/components/ui/dialog";
 
 const verificationRequiredMessage =
-  "Verify your email before logging in. Check your inbox for a fresh link.";
+  "Giriş yapmadan önce e-postanızı doğrulayın. Güncel bir bağlantı için gelen kutunuzu kontrol edin.";
 
 type AuthErrorLike = {
   code?: string;
@@ -412,9 +412,9 @@ function LiveLoginShell({
       <section className="panel w-full max-w-[460px] p-8 sm:p-10">
         <div className="space-y-7">
           <div className="space-y-2">
-            <p className="section-eyebrow">Log in</p>
+            <p className="section-eyebrow">Giriş Yap</p>
             <h1 className="text-[clamp(1.875rem,4.5vw,2.375rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">
-              Welcome back
+              Tekrar hoş geldiniz
             </h1>
           </div>
 
@@ -434,7 +434,7 @@ function LiveLoginShell({
 
           {sso && showPasswordForm ? (
             <p className="text-center text-xs font-semibold uppercase tracking-[0.12em] text-(--secondary)">
-              or
+              veya
             </p>
           ) : null}
 
@@ -445,7 +445,7 @@ function LiveLoginShell({
                   autoComplete="email"
                   disabled={formLocked}
                   error={errors.email}
-                  label="Email"
+                  label="E-posta"
                   name="login-email"
                   onChange={handleChange("email")}
                   placeholder="jane@acmecorp.com"
@@ -457,7 +457,7 @@ function LiveLoginShell({
                   autoComplete="current-password"
                   disabled={formLocked}
                   error={errors.password}
-                  label="Password"
+                  label="Şifre"
                   name="login-password"
                   onChange={handleChange("password")}
                   readOnly={formLocked}
@@ -470,7 +470,7 @@ function LiveLoginShell({
                   loading={isSubmitting}
                   type="submit"
                 >
-                  {isSubmitting ? "Logging in..." : "Log in"}
+                  {isSubmitting ? "Giriş yapılıyor..." : "Giriş Yap"}
                 </ShellButton>
                 {showResendVerification ? (
                   <ShellButton
@@ -483,7 +483,7 @@ function LiveLoginShell({
                   >
                     {isResendingVerification
                       ? "Sending..."
-                      : "Resend verification email"}
+                      : "Doğrulama e-postasını tekrar gönder"}
                   </ShellButton>
                 ) : null}
               </form>
@@ -494,7 +494,7 @@ function LiveLoginShell({
               onClick={() => setShowPasswordForm(true)}
               type="button"
             >
-              Sign in with a password instead
+              Bunun yerine şifre ile giriş yapın
             </button>
           ) : null}
 
@@ -505,17 +505,17 @@ function LiveLoginShell({
                 onClick={openForgotPasswordModal}
                 type="button"
               >
-                Forgot your password?
+                Şifrenizi mi unuttunuz?
               </button>
             ) : null}
             {signupAvailable ? (
               <p>
-                Don&apos;t have an account?{" "}
+                Hesabınız yok mu?{" "}
                 <Link
                   className="font-bold text-(--accent-ink) underline-offset-4 hover:underline"
                   href="/signup"
                 >
-                  Sign up
+                  Kaydolun
                 </Link>
               </p>
             ) : null}
@@ -573,10 +573,9 @@ function ForgotPasswordDialog({
       <DialogContent className="max-w-[560px] sm:p-8" showCloseButton={false}>
         <div className="space-y-6">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Reset your password</DialogTitle>
+            <DialogTitle>Şifrenizi sıfırlayın</DialogTitle>
             <DialogDescription className="max-w-[40ch]">
-              Enter the email address associated with your account and
-              we&apos;ll send you a reset link.
+              Hesabınızla ilişkili e-posta adresini girin, size bir sıfırlama bağlantısı gönderelim.
             </DialogDescription>
           </DialogHeader>
 
@@ -597,7 +596,7 @@ function ForgotPasswordDialog({
               autoComplete="email"
               disabled={isSubmitting}
               error={emailError}
-              label="Email"
+              label="E-posta"
               name="forgot-password-email"
               onChange={onEmailChange}
               placeholder="jane@acmecorp.com"
@@ -613,14 +612,14 @@ function ForgotPasswordDialog({
                 type="button"
                 variant="secondary"
               >
-                Cancel
+                İptal
               </ShellButton>
               <ShellButton
                 disabled={isSubmitting}
                 loading={isSubmitting}
                 type="submit"
               >
-                {isSubmitting ? "Sending..." : "Send reset link"}
+                {isSubmitting ? "Sending..." : "Sıfırlama bağlantısını gönder"}
               </ShellButton>
             </div>
           </form>
@@ -683,7 +682,7 @@ function ResetPasswordCard({ resetToken }: { resetToken: string }) {
     }
 
     setSuccessMessage(
-      "Your password has been reset. Log in with your new password.",
+      "Şifreniz sıfırlandı. Yeni şifrenizle giriş yapın.",
     );
     setIsSubmitting(false);
   }
@@ -694,9 +693,9 @@ function ResetPasswordCard({ resetToken }: { resetToken: string }) {
     <section className="panel w-full max-w-[440px] p-8 sm:p-10">
       <div className="space-y-8">
         <div className="space-y-2">
-          <p className="section-eyebrow">Reset password</p>
+          <p className="section-eyebrow">Şifreyi sıfırla</p>
           <h1 className="text-[clamp(1.875rem,4.5vw,2.375rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">
-            Create a new password
+            Yeni bir şifre oluşturun
           </h1>
         </div>
 
@@ -718,7 +717,7 @@ function ResetPasswordCard({ resetToken }: { resetToken: string }) {
             disabled={formLocked}
             error={error ?? undefined}
             helper="Must be at least 15 characters"
-            label="New password"
+            label="Yeni şifre"
             name="reset-password"
             onChange={(event) => {
               setPassword(event.target.value);
@@ -735,7 +734,7 @@ function ResetPasswordCard({ resetToken }: { resetToken: string }) {
             loading={isSubmitting}
             type="submit"
           >
-            {isSubmitting ? "Updating password..." : "Update password"}
+            {isSubmitting ? "Şifre güncelleniyor..." : "Şifreyi güncelle"}
           </ShellButton>
         </form>
       </div>
@@ -765,12 +764,12 @@ function SecondStepCard({ onRestart, onSignedIn }: SecondStepCardProps) {
     const trimmed = code.replace(/\s+/g, "");
 
     if (!useBackupCode && !/^\d{6}$/.test(trimmed)) {
-      setError("Enter the 6-digit code your authenticator app shows.");
+      setError("Kimlik doğrulama uygulamanızda görünen 6 haneli kodu girin.");
       return;
     }
 
     if (useBackupCode && trimmed.length === 0) {
-      setError("Enter one of your backup codes.");
+      setError("Yedek kodlarınızdan birini girin.");
       return;
     }
 
@@ -820,10 +819,10 @@ function SecondStepCard({ onRestart, onSignedIn }: SecondStepCardProps) {
           onRestart("That took too long. Log in again.");
           return;
         default:
-          setError("Something went wrong. Please try again.");
+          setError("Bir şeyler ters gitti. Lütfen tekrar deneyin.");
       }
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError("Bir şeyler ters gitti. Lütfen tekrar deneyin.");
     } finally {
       setIsSubmitting(false);
     }
@@ -833,14 +832,14 @@ function SecondStepCard({ onRestart, onSignedIn }: SecondStepCardProps) {
     <section className="panel w-full max-w-[460px] p-8 sm:p-10">
       <div className="space-y-7">
         <div className="space-y-2">
-          <p className="section-eyebrow">Two-step sign-in</p>
+          <p className="section-eyebrow">İki adımlı giriş</p>
           <h1 className="text-[clamp(1.875rem,4.5vw,2.375rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-(--fg)">
-            {useBackupCode ? "Enter a backup code" : "Enter your code"}
+            {useBackupCode ? "Yedek kod girin" : "Kodunuzu girin"}
           </h1>
           <p className="text-sm leading-6 text-(--secondary)">
             {useBackupCode
-              ? "Each backup code works once."
-              : "Open your authenticator app and enter the 6-digit code it shows."}
+              ? "Her yedek kod yalnızca bir kez kullanılabilir."
+              : "Kimlik doğrulama uygulamanızı açın ve orada görünen 6 haneli kodu girin."}
           </p>
         </div>
 
@@ -854,7 +853,7 @@ function SecondStepCard({ onRestart, onSignedIn }: SecondStepCardProps) {
           <FieldShell
             autoComplete="one-time-code"
             disabled={isSubmitting}
-            label={useBackupCode ? "Backup code" : "6-digit code"}
+            label={useBackupCode ? "Yedek kod" : "6 haneli kod"}
             name="second-step-code"
             onChange={(event) => {
               setCode(event.target.value);
@@ -869,7 +868,7 @@ function SecondStepCard({ onRestart, onSignedIn }: SecondStepCardProps) {
             loading={isSubmitting}
             type="submit"
           >
-            {isSubmitting ? "Checking..." : "Continue"}
+            {isSubmitting ? "Checking..." : "Devam et"}
           </ShellButton>
         </form>
 
@@ -884,8 +883,8 @@ function SecondStepCard({ onRestart, onSignedIn }: SecondStepCardProps) {
             type="button"
           >
             {useBackupCode
-              ? "Use a code from your app instead"
-              : "Lost your phone? Use a backup code"}
+              ? "Bunun yerine uygulamanızdan bir kod kullanın"
+              : "Telefonunuzu mu kaybettiniz? Yedek kod kullanın"}
           </button>
         </div>
       </div>

@@ -24,7 +24,7 @@ import {
 import { updatePasswordSchema } from "@/lib/schemas/auth";
 
 const CLOSURE_CONFIRMATION_PHRASE = "close my account";
-const GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again.";
+const GENERIC_ERROR_MESSAGE = "Bir şeyler yanlış gitti. Lütfen tekrar deneyin.";
 
 type SettingsShellProps = {
   /** Why this account cannot be closed; shown in place of the button. */
@@ -298,7 +298,7 @@ export function SettingsShell({
             message:
               typeof fieldErrors.email === "string" ||
               typeof fieldErrors.fullName === "string"
-                ? "Please correct the highlighted fields."
+                ? "Lütfen vurgulanan alanları düzeltin."
                 : errorMessage,
             tone: "error",
           });
@@ -344,7 +344,7 @@ export function SettingsShell({
             message:
               isDuplicateEmailMessage(errorMessage) ||
               isNoOpEmailChangeMessage(errorMessage)
-                ? "Please correct the highlighted fields."
+                ? "Lütfen vurgulanan alanları düzeltin."
                 : errorMessage,
             tone: "error",
           });
@@ -355,8 +355,8 @@ export function SettingsShell({
         setProfileErrors({});
         setFeedback({
           message: nameChanged
-            ? "Profile updated. If the email change can proceed, you'll receive the next steps by email."
-            : "If the email change can proceed, you'll receive the next steps by email.",
+            ? "Profil güncellendi. E-posta değişikliği devam edebilirse, sonraki adımlar e-posta ile gönderilecektir."
+            : "E-posta değişikliği devam edebilirse, sonraki adımlar e-posta ile gönderilecektir.",
           tone: "success",
         });
         return;
@@ -365,7 +365,7 @@ export function SettingsShell({
       setProfileValues(nextSavedProfile);
       setProfileErrors({});
       setFeedback({
-        message: "Profile updated.",
+        message: "Profil güncellendi.",
         tone: "success",
       });
     } catch {
@@ -425,7 +425,7 @@ export function SettingsShell({
         setFeedback({
           message:
             invalidCurrentPassword || newPasswordError
-              ? "Please correct the highlighted fields."
+              ? "Lütfen vurgulanan alanları düzeltin."
               : errorMessage,
           tone: "error",
         });
@@ -435,7 +435,7 @@ export function SettingsShell({
       setPasswordValues(defaultPasswordValues);
       setPasswordErrors({});
       setFeedback({
-        message: "Password updated.",
+        message: "Şifre güncellendi.",
         tone: "success",
       });
     } catch {
@@ -496,7 +496,7 @@ export function SettingsShell({
       }
 
       setFeedback({
-        message: "Password reset link sent.",
+        message: "Şifre sıfırlama bağlantısı gönderildi.",
         tone: "success",
       });
     } catch {
@@ -560,7 +560,7 @@ export function SettingsShell({
       setIsClosureDialogOpen(false);
       setFeedback({
         message:
-          "We've received your request. Download any documents you want to keep within 30 days.",
+          "İsteğinizi aldık. Saklamak istediğiniz belgeleri 30 gün içinde indirin.",
         tone: "success",
       });
     } catch {
@@ -576,8 +576,8 @@ export function SettingsShell({
   return (
     <div className="space-y-5">
       <PageHeader
-        description="Manage your sender profile, password, two-step sign-in and account lifecycle."
-        title="Settings"
+        description="Gönderici profilinizi, şifrenizi, iki adımlı oturum açma ayarlarınızı ve hesap yaşam döngünüzü yönetin."
+        title="Ayarlar"
       />
 
       {feedback ? <SettingsFeedback feedback={feedback} /> : null}
@@ -585,14 +585,14 @@ export function SettingsShell({
       <section data-animate="enter" data-animate-delay="1">
         <div className="space-y-5">
           <div className="panel space-y-5 p-6 sm:p-8">
-            <SectionHeading title="Profile" />
+            <SectionHeading title="Profil" />
 
             <form className="space-y-5" onSubmit={handleProfileSubmit}>
               <div className="grid gap-4 sm:grid-cols-2">
                 <FieldShell
                   disabled={isBusy}
                   error={profileErrors.fullName}
-                  label="Full name"
+                  label="Tam isim"
                   name="fullName"
                   onChange={handleProfileChange("fullName")}
                   readOnly={false}
@@ -601,7 +601,7 @@ export function SettingsShell({
                 <FieldShell
                   disabled={isBusy}
                   error={profileErrors.email}
-                  label="Email"
+                  label="E-posta"
                   name="email"
                   onChange={handleProfileChange("email")}
                   readOnly={false}
@@ -610,8 +610,7 @@ export function SettingsShell({
                 />
               </div>
               <p className="text-sm leading-6 text-(--secondary)">
-                Email changes are verified through your current inbox first,
-                then the new inbox.
+                E-posta değişiklikleri önce mevcut posta kutunuzdan sonra yeni posta kutunuzdan doğrulanır.
               </p>
 
               <ShellButton
@@ -619,21 +618,21 @@ export function SettingsShell({
                 loading={pendingAction === "profile"}
                 type="submit"
               >
-                {pendingAction === "profile" ? "Saving..." : "Save changes"}
+                {pendingAction === "profile" ? "Saving..." : "Değişiklikleri kaydet"}
               </ShellButton>
             </form>
           </div>
 
           <div className="panel p-6 sm:p-8">
             <div className="space-y-5">
-              <SectionHeading title="Password" />
+              <SectionHeading title="Şifre" />
 
               <form className="space-y-5" onSubmit={handlePasswordSubmit}>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <FieldShell
                     disabled={isBusy}
                     error={passwordErrors.currentPassword}
-                    label="Current password"
+                    label="Mevcut şifre"
                     name="currentPassword"
                     onChange={handlePasswordChange("currentPassword")}
                     placeholder="••••••••••"
@@ -645,7 +644,7 @@ export function SettingsShell({
                     disabled={isBusy}
                     error={passwordErrors.newPassword}
                     helper="Must be at least 15 characters"
-                    label="New password"
+                    label="Yeni şifre"
                     name="newPassword"
                     onChange={handlePasswordChange("newPassword")}
                     placeholder="•••••••••••••••"
@@ -663,7 +662,7 @@ export function SettingsShell({
                   >
                     {pendingAction === "password"
                       ? "Updating..."
-                      : "Update password"}
+                      : "Şifreyi güncelle"}
                   </ShellButton>
                   <ShellButton
                     disabled={isBusy}
@@ -673,7 +672,7 @@ export function SettingsShell({
                   >
                     {pendingAction === "reset"
                       ? "Sending..."
-                      : "Email me a reset link"}
+                      : "Bana sıfırlama bağlantısı gönder"}
                   </ShellButton>
                 </div>
               </form>
@@ -691,7 +690,7 @@ export function SettingsShell({
 
           <div className="panel p-6 sm:p-8">
             <div className="space-y-5">
-              <SectionHeading title="Danger zone" />
+              <SectionHeading title="Tehlikeli alan" />
               <p className="max-w-2xl text-sm leading-6 text-(--secondary)">
                 {closureCopy}
               </p>
@@ -706,7 +705,7 @@ export function SettingsShell({
                   onClick={openClosureDialog}
                   variant="secondary"
                 >
-                  Request account closure
+                  Hesap kapatma isteği
                 </ShellButton>
               )}
             </div>
@@ -766,8 +765,8 @@ function useClosureCopy(): string {
   const { hosted, productName } = useBranding();
 
   return hosted
-    ? `Before closing your account, download any documents you want to keep. After closure, ${productName} keeps a 30-day export window and then deletes your stored documents, templates and envelope records. Signers keep the copies they were emailed.`
-    : `Before closing your account, download any documents you want to keep. After 30 days your drafts, unfinished envelopes and templates are deleted. Finished documents and their audit trails stay with ${productName}: they move to an administrator, because they are the organization's records.`;
+    ? `Hesabınızı kapatmadan önce, saklamak istediğiniz belgeleri indirin. Kapatıldıktan sonra ${productName}, 30 günlük dışa aktarma penceresini korur ve ardından depolanan belgelerin, şablonların ve zarf kayıtlarının silinmesini sağlar. İmzalayanlar e-posta ile gönderilen kopyalarını saklar.`
+    : `Hesabınızı kapatmadan önce, saklamak istediğiniz belgeleri indirin. 30 gün sonra taslaklarınız, tamamlanmamış zarflarınız ve şablonlarınız silinir. Bitmiş belgeler ve onların denetim kayıtları ${productName} ile kalır: çünkü bunlar kuruluşun kayıtlarıdır, bu nedenle bir yöneticiye aktarılır.`;
 }
 
 function AccountClosureDialog({
@@ -792,7 +791,7 @@ function AccountClosureDialog({
       <DialogContent className="max-w-lg sm:p-8" showCloseButton={false}>
         <div className="space-y-5">
           <DialogHeader className="space-y-3">
-            <DialogTitle>Request account closure?</DialogTitle>
+            <DialogTitle>Hesabı kapatma talebi?</DialogTitle>
             <DialogDescription className="text-sm leading-6 text-(--secondary)">
               {closureCopy}
             </DialogDescription>
@@ -803,10 +802,10 @@ function AccountClosureDialog({
               className="text-[0.8125rem] font-semibold text-(--secondary)"
               htmlFor="close-account-confirmation"
             >
-              Type &quot;close my account&quot; to confirm:
+              Onaylamak için &quot;close my account&quot; yazın:
             </FieldLabel>
             <Input
-              aria-label='Type "close my account" to confirm:'
+              aria-label='Onaylamak için "close my account" yazın:'
               disabled={isSubmitting}
               id="close-account-confirmation"
               onChange={(event) => onChange(event.target.value)}
@@ -821,7 +820,7 @@ function AccountClosureDialog({
               onClick={onCancel}
               variant="secondary"
             >
-              Cancel
+              İptal
             </ShellButton>
             <ShellButton
               disabled={!isReady}
@@ -829,7 +828,7 @@ function AccountClosureDialog({
               onClick={onConfirm}
               variant="danger"
             >
-              {isSubmitting ? "Requesting..." : "Request closure"}
+              {isSubmitting ? "Requesting..." : "Kapatmayı talep et"}
             </ShellButton>
           </div>
         </div>

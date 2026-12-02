@@ -37,7 +37,7 @@ export function RenewDownloadButton({ token }: { token: string }) {
     } catch {
       setState({
         kind: "error",
-        message: "New links could not be sent right now.",
+        message: "Yeni bağlantılar şu anda gönderilemedi.",
       });
     }
   }
@@ -51,8 +51,8 @@ export function RenewDownloadButton({ token }: { token: string }) {
       ) : (
         <ShellButton loading={state.kind === "sending"} onClick={handleClick}>
           {state.kind === "sending"
-            ? "Sending..."
-            : "Email me new download links"}
+            ? "Gönderiliyor..."
+            : "Yeni indirme bağlantılarını e-postama gönder"}
         </ShellButton>
       )}
       {state.kind === "error" ? (
